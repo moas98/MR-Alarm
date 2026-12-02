@@ -25,6 +25,9 @@ data class Alarm(
     val anchorDay: Long = 0L,
     val enabled: Boolean = true,
     val vibrate: Boolean = true,
+    /** "" = device default alarm sound, otherwise a content:// or file:// URI */
+    val soundUri: String = "",
+    val soundName: String = "",
 ) {
     fun hasDay(i: Int) = (days and (1 shl i)) != 0
 
@@ -63,6 +66,7 @@ object AlarmStore {
                 o.getInt("id"), o.getInt("hour"), o.getInt("minute"), o.optString("label"),
                 o.optInt("days"), o.optBoolean("eow"), o.optLong("anchor"),
                 o.optBoolean("on", true), o.optBoolean("vib", true),
+                o.optString("sound"), o.optString("sname"),
             )
         }.sortedWith(compareBy<Alarm>({ it.hour }, { it.minute }))
     }
@@ -73,7 +77,7 @@ object AlarmStore {
             arr.put(
                 JSONObject().put("id", a.id).put("hour", a.hour).put("minute", a.minute)
                     .put("label", a.label).put("days", a.days).put("eow", a.everyOtherWeek)
-                    .put("anchor", a.anchorDay).put("on", a.enabled).put("vib", a.vibrate)
+                    .put("anchor", a.anchorDay).put("on", a.enabled).put("vib", a.vibrate).put("sound", a.soundUri).put("sname", a.soundName)
             )
         }
         prefs(c).edit().putString("list", arr.toString()).apply()
