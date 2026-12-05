@@ -1,0 +1,45 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.mr.alarmclock.app-mergeReleaseResources-41:/values-night-v8/values-night-v8.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\moar9\\Documents\\GitHub\\MR-Alarm\\app\\src\\main\\res\\values-night\\colors.xml",
+                    "from": {
+                        "startLines": "1",
+                        "startColumns": "4",
+                        "startOffsets": "16",
+                        "endColumns": "43",
+                        "endOffsets": "55"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "43",
+                        "endOffsets": "94"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\moar9\\Documents\\GitHub\\MR-Alarm\\app\\src\\main\\res\\values-night\\themes.xml",
+                    "from": {
+                        "startLines": "1",
+                        "startColumns": "4",
+                        "startOffsets": "16",
+                        "endLines": "3",
+                        "endColumns": "12",
+                        "endOffsets": "171"
+                    },
+                    "to": {
+                        "startLines": "3",
+                        "startColumns": "4",
+                        "startOffsets": "99",
+                        "endLines": "5",
+                        "endColumns": "12",
+                        "endOffsets": "254"
+                    }
+                }
+            ]
+        }
+    ]
+}
