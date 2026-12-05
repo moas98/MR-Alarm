@@ -17,22 +17,30 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.HourglassBottom
 import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -79,10 +87,14 @@ fun MainApp() {
     val stopwatch = remember { StopwatchState() }
     val timer = remember { TimerState(ctx) }
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var format by remember { mutableIntStateOf(Prefs.timeFormat(ctx)) }
+    var resumes by remember { mutableIntStateOf(0) }
+    var showSettings by remember { mutableStateOf(false) }
+    val use24 = remember(format, resumes) { resolve24(ctx, format) }
 
     // one-time alarms switch themselves off in the background: refresh when we come back
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        alarms.clear(); alarms.addAll(AlarmStore.load(ctx))
+        alarms.clear(); alarms.addAll(AlarmStore.load(ctx)); resumes++
     }
 
     val tabs = listOf(
@@ -92,40 +104,94 @@ fun MainApp() {
         "Timer" to Icons.Rounded.HourglassBottom,
     )
     val cs = MaterialTheme.colorScheme
-    Scaffold(
-        containerColor = cs.background,
-        bottomBar = {
-            NavigationBar(containerColor = cs.background, tonalElevation = 0.dp) {
-                tabs.forEachIndexed { i, (name, icon) ->
-                    NavigationBarItem(
-                        selected = tab == i,
-                        onClick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); tab = i },
-                        icon = { Icon(icon, contentDescription = name) },
-                        label = { Text(name, fontSize = 11.sp, maxLines = 1) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = cs.primary, selectedTextColor = cs.primary,
-                            indicatorColor = cs.surfaceContainerHigh,
-                        ),
+    CompositionLocalProvider(LocalUse24h provides use24) {
+        Scaffold(
+            containerColor = cs.background,
+            bottomBar = {
+                NavigationBar(containerColor = cs.background, tonalElevation = 0.dp) {
+                    tabs.forEachIndexed { i, (name, icon) ->
+                        NavigationBarItem(
+                            selected = tab == i,
+                            onClick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); tab = i },
+                            icon = {
+                                val sc by animateFloatAsState(
+                                    if (tab == i) 1.2f else 1f,
+                                    spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), label = "navIcon",
+                                )
+                                Icon(icon, contentDescription = name, modifier = Modifier.graphicsLayer { scaleX = sc; scaleY = sc })
+                            },
+                            label = { Text(name, fontSize = 11.sp, maxLines = 1) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = cs.primary, selectedTextColor = cs.primary,
+                                indicatorColor = cs.surfaceContainerHigh,
+                            ),
+                        )
+                    }
+                }
+            },
+        ) { pad ->
+            Box(Modifier.padding(pad).fillMaxSize()) {
+                AnimatedContent(
+                    targetState = tab,
+                    modifier = Modifier.fillMaxSize(),
+                    transitionSpec = {
+                        val dir = if (targetState > initialState) 1 else -1
+                        (slideInHorizontally { it / 6 * dir } + fadeIn()) togetherWith
+                            (slideOutHorizontally { -it / 6 * dir } + fadeOut())
+                    },
+                    label = "tabs",
+                ) { t ->
+                    when (t) {
+                        0 -> AlarmScreen(alarms)
+                        1 -> WorldClockScreen()
+                        2 -> StopwatchScreen(stopwatch)
+                        else -> TimerScreen(timer)
+                    }
+                }
+                IconButton(
+                    onClick = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); showSettings = true },
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 8.dp),
+                ) { Icon(Icons.Rounded.Settings, contentDescription = "Settings", tint = cs.onSurfaceVariant) }
+            }
+        }
+
+        if (showSettings) {
+            SettingsSheet(
+                format = format, use24 = use24,
+                onFormat = { format = it; Prefs.setTimeFormat(ctx, it) },
+                onDismiss = { showSettings = false },
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsSheet(format: Int, use24: Boolean, onFormat: (Int) -> Unit, onDismiss: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    val haptic = LocalHapticFeedback.current
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = cs.surfaceContainerLow) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 32.dp)) {
+            Text("Settings", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.height(20.dp))
+            Text("Time format", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text("Used for alarms, World Clock and the ring screen.", fontSize = 13.sp, color = cs.onSurfaceVariant)
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("System", "12-hour", "24-hour").forEachIndexed { i, n ->
+                    FilterChip(
+                        selected = format == i,
+                        onClick = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onFormat(i) },
+                        label = { Text(n) },
                     )
                 }
             }
-        },
-    ) { pad ->
-        AnimatedContent(
-            targetState = tab,
-            modifier = Modifier.padding(pad).fillMaxSize(),
-            transitionSpec = {
-                val dir = if (targetState > initialState) 1 else -1
-                (slideInHorizontally { it / 6 * dir } + fadeIn()) togetherWith
-                    (slideOutHorizontally { -it / 6 * dir } + fadeOut())
-            },
-            label = "tabs",
-        ) { t ->
-            when (t) {
-                0 -> AlarmScreen(alarms)
-                1 -> WorldClockScreen()
-                2 -> StopwatchScreen(stopwatch)
-                else -> TimerScreen(timer)
+            val (main, suffix) = timeParts(15, 30, use24)
+            AnimatedContent(
+                targetState = if (suffix.isEmpty()) main else "$main $suffix",
+                transitionSpec = { (slideInVertically { it / 2 } + fadeIn()) togetherWith (slideOutVertically { -it / 2 } + fadeOut()) },
+                label = "example",
+            ) { txt ->
+                Text("Example: $txt", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = cs.primary, modifier = Modifier.padding(top = 14.dp))
             }
         }
     }

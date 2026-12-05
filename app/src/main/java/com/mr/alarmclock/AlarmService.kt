@@ -4,12 +4,12 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
-import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
@@ -21,12 +21,7 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -38,8 +33,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -84,6 +80,7 @@ class AlarmService : Service() {
     private fun startRinging(id: Int, label: String) {
         releaseMedia()
         active.value = true
+        val alarm = AlarmStore.load(this).firstOrNull { it.id == id }
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL, "Alarms", NotificationManager.IMPORTANCE_HIGH).apply {
@@ -106,10 +103,11 @@ class AlarmService : Service() {
                 .putExtra(AlarmScheduler.EXTRA_ID, id).putExtra(AlarmScheduler.EXTRA_LABEL, label),
             flags
         )
+        val timeText = LocalTime.now().format(DateTimeFormatter.ofPattern(if (Prefs.use24(this)) "HH:mm" else "h:mm a"))
         val b = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(label)
-            .setContentText(LocalTime.now().format(DateTimeFormatter.ofPattern("h:mm a")))
+            .setContentText(timeText)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setOngoing(true)
@@ -125,26 +123,38 @@ class AlarmService : Service() {
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_ALARM)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
-        player = runCatching {
-            MediaPlayer().apply {
-                setAudioAttributes(attrs)
-                val uri = RingtoneManager.getActualDefaultRingtoneUri(this@AlarmService, RingtoneManager.TYPE_ALARM)
-                    ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
-                setDataSource(this@AlarmService, uri)
-                isLooping = true
-                prepare()
-                start()
-            }
-        }.getOrNull()
 
-        val vibrate = AlarmStore.load(this).firstOrNull { it.id == id }?.vibrate ?: true
-        if (vibrate) {
+        // 1) the song / ringtone chosen for this alarm, 2) device default alarm sound, 3) any default ringtone
+        val candidates = buildList<Uri> {
+            alarm?.soundUri?.takeIf { it.isNotBlank() }?.let { add(Uri.parse(it)) }
+            RingtoneManager.getActualDefaultRingtoneUri(this@AlarmService, RingtoneManager.TYPE_ALARM)?.let { add(it) }
+            add(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
+            add(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE))
+        }
+        player = candidates.firstNotNullOfOrNull { play(it, attrs) }
+
+        if (alarm?.vibrate != false) {
             @Suppress("DEPRECATION")
             getSystemService(Vibrator::class.java)
                 ?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 700, 500), 0), attrs)
         }
         handler.removeCallbacks(timeout)
         handler.postDelayed(timeout, 10 * 60_000L)   // auto-stop after 10 minutes
+    }
+
+    private fun play(uri: Uri, attrs: AudioAttributes): MediaPlayer? {
+        val mp = MediaPlayer()
+        return try {
+            mp.setAudioAttributes(attrs)
+            mp.setDataSource(this, uri)
+            mp.isLooping = true
+            mp.prepare()
+            mp.start()
+            mp
+        } catch (e: Exception) {
+            mp.release()
+            null
+        }
     }
 
     private fun releaseMedia() {
@@ -181,6 +191,7 @@ class RingActivity : ComponentActivity() {
         enableEdgeToEdge()
         val id = intent.getIntExtra(AlarmScheduler.EXTRA_ID, 0)
         val label = intent.getStringExtra(AlarmScheduler.EXTRA_LABEL) ?: "Alarm"
+        val use24 = Prefs.use24(this)
         fun send(action: String) = startService(
             Intent(this, AlarmService::class.java).setAction(action)
                 .putExtra(AlarmScheduler.EXTRA_ID, id).putExtra(AlarmScheduler.EXTRA_LABEL, label)
@@ -191,6 +202,7 @@ class RingActivity : ComponentActivity() {
                 RingScreen(
                     label = label,
                     isTimer = id == AlarmScheduler.TIMER_ID,
+                    use24 = use24,
                     onSnooze = { send(AlarmService.ACTION_SNOOZE) },
                     onDismiss = { send(AlarmService.ACTION_DISMISS) },
                 )
@@ -200,24 +212,56 @@ class RingActivity : ComponentActivity() {
 }
 
 @Composable
-fun RingScreen(label: String, isTimer: Boolean, onSnooze: () -> Unit, onDismiss: () -> Unit) {
+fun RingScreen(label: String, isTimer: Boolean, use24: Boolean, onSnooze: () -> Unit, onDismiss: () -> Unit) {
     val now by produceState(LocalTime.now()) { while (true) { value = LocalTime.now(); delay(1000) } }
-    val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
-        initialValue = 1f, targetValue = 1.18f,
-        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "scale",
+    val inf = rememberInfiniteTransition(label = "ring")
+    // bell shakes ("ring ring") then rests
+    val shake by inf.animateFloat(
+        0f, 0f,
+        infiniteRepeatable(keyframes<Float> {
+            durationMillis = 1500
+            0f at 0; -16f at 90; 16f at 180; -16f at 270; 16f at 360; -10f at 450; 10f at 540; 0f at 630; 0f at 1500
+        }),
+        label = "shake",
     )
+    // two expanding sound waves
+    val wave1 by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing)), label = "w1")
+    val wave2 by inf.animateFloat(
+        0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing), initialStartOffset = StartOffset(900)), label = "w2",
+    )
+    // entrance
+    val enter = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { enter.animateTo(1f, spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessLow)) }
+
     Column(
-        Modifier.fillMaxSize().background(Color.Black).systemBarsPadding().padding(28.dp),
+        Modifier.fillMaxSize().background(Color.Black).systemBarsPadding().padding(28.dp)
+            .graphicsLayer { alpha = enter.value.coerceIn(0f, 1f); translationY = (1f - enter.value) * 80f },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(1f))
-        Box(
-            Modifier.size(120.dp).scale(pulse).clip(CircleShape).background(MRBlue.copy(alpha = 0.25f)),
-            contentAlignment = Alignment.Center,
-        ) { Icon(Icons.Rounded.Alarm, null, tint = MRBlue, modifier = Modifier.size(56.dp)) }
+        Box(Modifier.size(150.dp), contentAlignment = Alignment.Center) {
+            for (w in listOf(wave1, wave2)) {
+                Box(
+                    Modifier.size(110.dp)
+                        .graphicsLayer { scaleX = 1f + w * 0.9f; scaleY = 1f + w * 0.9f; alpha = (1f - w) * 0.35f }
+                        .clip(CircleShape).background(MRBlue)
+                )
+            }
+            Box(Modifier.size(110.dp).clip(CircleShape).background(MRBlue.copy(alpha = 0.25f)), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.Alarm, null, tint = MRBlue, modifier = Modifier.size(54.dp).rotate(shake))
+            }
+        }
         Spacer(Modifier.height(32.dp))
-        Text(now.format(DateTimeFormatter.ofPattern("h:mm")), color = Color.White, fontSize = 84.sp, fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                now.format(DateTimeFormatter.ofPattern(if (use24) "HH:mm" else "h:mm")),
+                color = Color.White, fontSize = 84.sp, fontWeight = FontWeight.Bold,
+            )
+            if (!use24) Text(
+                now.format(DateTimeFormatter.ofPattern("a")), color = Color.White.copy(alpha = 0.7f),
+                fontSize = 24.sp, modifier = Modifier.padding(start = 8.dp, bottom = 16.dp),
+            )
+        }
         Text(label, color = Color.White.copy(alpha = 0.7f), fontSize = 22.sp)
         Spacer(Modifier.weight(1f))
         if (!isTimer) {
