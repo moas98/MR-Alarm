@@ -4,8 +4,10 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import androidx.core.app.NotificationManagerCompat
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -14,6 +16,8 @@ import java.time.ZonedDateTime
  * days: bit0 = Sunday ... bit6 = Saturday. 0 = one-time alarm.
  * everyOtherWeek: chosen days ring on "on" weeks only (every 2nd week).
  * anchorDay: epoch-day of the Sunday that starts an "on" week.
+ * snoozeMin: 0 = snooze disabled.
+ * skipUntil: occurrences up to this instant are skipped ("Dismiss" on the upcoming-alarm notification).
  */
 data class Alarm(
     val id: Int,
@@ -28,25 +32,29 @@ data class Alarm(
     /** "" = device default alarm sound, otherwise a content:// or file:// URI */
     val soundUri: String = "",
     val soundName: String = "",
+    val snoozeMin: Int = 10,
+    val skipUntil: Long = 0L,
 ) {
     fun hasDay(i: Int) = (days and (1 shl i)) != 0
 
     fun nextTrigger(from: ZonedDateTime = ZonedDateTime.now()): ZonedDateTime? {
+        val base = if (skipUntil > from.toInstant().toEpochMilli())
+            ZonedDateTime.ofInstant(Instant.ofEpochMilli(skipUntil), from.zone) else from
         val t = LocalTime.of(hour, minute)
         if (days == 0) {
-            var dt = from.toLocalDate().atTime(t).atZone(from.zone)
-            if (!dt.isAfter(from)) dt = from.toLocalDate().plusDays(1).atTime(t).atZone(from.zone)
+            var dt = base.toLocalDate().atTime(t).atZone(base.zone)
+            if (!dt.isAfter(base)) dt = base.toLocalDate().plusDays(1).atTime(t).atZone(base.zone)
             return dt
         }
         for (d in 0..30L) {
-            val date = from.toLocalDate().plusDays(d)
+            val date = base.toLocalDate().plusDays(d)
             if (!hasDay(date.dayOfWeek.value % 7)) continue
             if (everyOtherWeek) {
                 val weeks = (weekStart(date).toEpochDay() - anchorDay) / 7
                 if (Math.floorMod(weeks, 2L) != 0L) continue
             }
-            val dt = date.atTime(t).atZone(from.zone)
-            if (dt.isAfter(from)) return dt
+            val dt = date.atTime(t).atZone(base.zone)
+            if (dt.isAfter(base)) return dt
         }
         return null
     }
@@ -63,10 +71,12 @@ object AlarmStore {
         return (0 until arr.length()).map { i ->
             val o = arr.getJSONObject(i)
             Alarm(
-                o.getInt("id"), o.getInt("hour"), o.getInt("minute"), o.optString("label"),
-                o.optInt("days"), o.optBoolean("eow"), o.optLong("anchor"),
-                o.optBoolean("on", true), o.optBoolean("vib", true),
-                o.optString("sound"), o.optString("sname"),
+                id = o.getInt("id"), hour = o.getInt("hour"), minute = o.getInt("minute"),
+                label = o.optString("label"), days = o.optInt("days"),
+                everyOtherWeek = o.optBoolean("eow"), anchorDay = o.optLong("anchor"),
+                enabled = o.optBoolean("on", true), vibrate = o.optBoolean("vib", true),
+                soundUri = o.optString("sound"), soundName = o.optString("sname"),
+                snoozeMin = o.optInt("snooze", 10), skipUntil = o.optLong("skip"),
             )
         }.sortedWith(compareBy<Alarm>({ it.hour }, { it.minute }))
     }
@@ -77,7 +87,9 @@ object AlarmStore {
             arr.put(
                 JSONObject().put("id", a.id).put("hour", a.hour).put("minute", a.minute)
                     .put("label", a.label).put("days", a.days).put("eow", a.everyOtherWeek)
-                    .put("anchor", a.anchorDay).put("on", a.enabled).put("vib", a.vibrate).put("sound", a.soundUri).put("sname", a.soundName)
+                    .put("anchor", a.anchorDay).put("on", a.enabled).put("vib", a.vibrate)
+                    .put("sound", a.soundUri).put("sname", a.soundName)
+                    .put("snooze", a.snoozeMin).put("skip", a.skipUntil)
             )
         }
         prefs(c).edit().putString("list", arr.toString()).apply()
@@ -86,20 +98,32 @@ object AlarmStore {
 
 object AlarmScheduler {
     const val ACTION_TRIGGER = "com.mr.alarmclock.TRIGGER"
+    const val ACTION_UPCOMING = "com.mr.alarmclock.UPCOMING"
+    const val ACTION_SKIP = "com.mr.alarmclock.SKIP"
     const val EXTRA_ID = "alarm_id"
     const val EXTRA_LABEL = "alarm_label"
     const val EXTRA_SNOOZE = "alarm_snooze"
     const val TIMER_ID = -1
+    const val UPCOMING_MIN = 15
     private const val SNOOZE_BASE = 100_000
+    private const val UPCOMING_BASE = 200_000
+    const val SKIP_BASE = 500_000
     private const val TIMER_CODE = 999_999
+    private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 
     private fun manager(c: Context) = c.getSystemService(AlarmManager::class.java)
 
     private fun pending(c: Context, code: Int, id: Int, label: String, snooze: Boolean): PendingIntent {
         val i = Intent(c, AlarmReceiver::class.java).setAction(ACTION_TRIGGER)
             .putExtra(EXTRA_ID, id).putExtra(EXTRA_LABEL, label).putExtra(EXTRA_SNOOZE, snooze)
-        return PendingIntent.getBroadcast(c, code, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        return PendingIntent.getBroadcast(c, code, i, FLAGS)
     }
+
+    private fun upcomingPending(c: Context, id: Int): PendingIntent =
+        PendingIntent.getBroadcast(
+            c, UPCOMING_BASE + id,
+            Intent(c, UpcomingReceiver::class.java).setAction(ACTION_UPCOMING).putExtra(EXTRA_ID, id), FLAGS
+        )
 
     /** setAlarmClock() is exempt from Doze and fires at the exact time, even with the app closed. */
     private fun setAt(c: Context, millis: Long, op: PendingIntent) {
@@ -111,12 +135,29 @@ object AlarmScheduler {
         cancel(c, a.id)
         if (!a.enabled) return
         val next = a.nextTrigger(from) ?: return
-        setAt(c, next.toInstant().toEpochMilli(), pending(c, a.id, a.id, a.label.ifBlank { "Alarm" }, false))
+        val at = next.toInstant().toEpochMilli()
+        setAt(c, at, pending(c, a.id, a.id, a.label.ifBlank { "Alarm" }, false))
+        // Samsung-style "Upcoming alarm" notification, shown 15 minutes before the alarm
+        val showAt = maxOf(at - UPCOMING_MIN * 60_000L, System.currentTimeMillis() + 1_000L)
+        runCatching { manager(c).setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, showAt, upcomingPending(c, a.id)) }
     }
 
     fun cancel(c: Context, id: Int) {
         manager(c).cancel(pending(c, id, id, "", false))
         manager(c).cancel(pending(c, SNOOZE_BASE + id, id, "", true))
+        manager(c).cancel(upcomingPending(c, id))
+        NotificationManagerCompat.from(c).cancel(Notifs.upcomingId(id))
+    }
+
+    /** "Dismiss" on the upcoming-alarm notification: skip only the next occurrence. */
+    fun skipNext(c: Context, id: Int) {
+        val list = AlarmStore.load(c)
+        val a = list.firstOrNull { it.id == id } ?: return
+        val next = a.nextTrigger() ?: return
+        val updated = if (a.days == 0) a.copy(enabled = false)
+        else a.copy(skipUntil = next.toInstant().toEpochMilli())
+        AlarmStore.save(c, list.map { if (it.id == id) updated else it })
+        schedule(c, updated)
     }
 
     fun scheduleSnooze(c: Context, id: Int, label: String, minutes: Int) {
@@ -130,7 +171,7 @@ object AlarmScheduler {
 
     fun rescheduleAll(c: Context) {
         AlarmStore.load(c).forEach { schedule(c, it) }
-        val end = c.getSharedPreferences("mr_timer", Context.MODE_PRIVATE).getLong("end", 0L)
-        if (end > System.currentTimeMillis()) scheduleTimer(c, end)
+        val t = TimerStore.read(c)
+        if (t.end > System.currentTimeMillis()) { scheduleTimer(c, t.end); Notifs.showTimer(c, t.end, false, 0L) }
     }
 }

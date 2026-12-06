@@ -7,6 +7,8 @@
 -keep class com.mr.alarmclock.BootReceiver { <init>(); }
 -keep class com.mr.alarmclock.MainActivity { <init>(); }
 -keep class com.mr.alarmclock.RingActivity { <init>(); }
+-keep class com.mr.alarmclock.TimerActionReceiver { <init>(); }
+-keep class com.mr.alarmclock.UpcomingReceiver { <init>(); }
 
 # End of content from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
 # The proguard configuration file for the following section is C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.7.3

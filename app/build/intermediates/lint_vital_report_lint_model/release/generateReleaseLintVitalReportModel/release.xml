@@ -2,7 +2,7 @@
     name="release"
     package="com.mr.alarmclock"
     minSdkVersion="26"
-    targetSdkVersion="35"
+    targetSdkVersion="36"
     shrinking="true"
     mergedManifest="build\intermediates\merged_manifest\release\processReleaseMainManifest\AndroidManifest.xml"
     manifestMergeReport="build\outputs\logs\manifest-merger-release-report.txt"

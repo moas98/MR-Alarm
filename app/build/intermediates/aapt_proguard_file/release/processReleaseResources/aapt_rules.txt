@@ -6,3 +6,5 @@
 -keep class com.mr.alarmclock.BootReceiver { <init>(); }
 -keep class com.mr.alarmclock.MainActivity { <init>(); }
 -keep class com.mr.alarmclock.RingActivity { <init>(); }
+-keep class com.mr.alarmclock.TimerActionReceiver { <init>(); }
+-keep class com.mr.alarmclock.UpcomingReceiver { <init>(); }

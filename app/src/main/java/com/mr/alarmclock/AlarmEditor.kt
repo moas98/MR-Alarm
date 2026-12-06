@@ -1,0 +1,355 @@
+package com.mr.alarmclock
+
+import android.app.Activity
+import android.content.Intent
+import android.media.RingtoneManager
+import android.net.Uri
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.IntentCompat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZonedDateTime
+
+@Composable
+private fun GroupCard(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+    ) { Column(Modifier.padding(vertical = 6.dp), content = content) }
+}
+
+@Composable
+private fun SettingRow(
+    title: String, value: String? = null, onClick: (() -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    val cs = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+            if (value != null) AnimatedContent(
+                targetState = value,
+                transitionSpec = { (slideInVertically { it / 2 } + fadeIn()) togetherWith (slideOutVertically { -it / 2 } + fadeOut()) },
+                label = "rowValue",
+            ) { Text(it, fontSize = 14.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        }
+        trailing?.invoke()
+    }
+}
+
+@Composable
+private fun RowDivider() = HorizontalDivider(
+    modifier = Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+)
+
+@Composable
+private fun RadioRow(title: String, subtitle: String?, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(vertical = 10.dp, horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Spacer(Modifier.width(12.dp))
+        Column {
+            Text(title, fontWeight = FontWeight.SemiBold)
+            if (subtitle != null) Text(subtitle, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** Full-screen "Add alarm / Edit alarm" page (Samsung Clock style). */
+@Composable
+fun AlarmEditorScreen(
+    initial: Alarm, isNew: Boolean,
+    onSave: (Alarm) -> Unit, onDelete: () -> Unit, onClose: () -> Unit,
+) {
+    val cs = MaterialTheme.colorScheme
+    val ctx = LocalContext.current.applicationContext
+    val haptic = LocalHapticFeedback.current
+    val use24 = LocalUse24h.current
+    val scope = rememberCoroutineScope()
+    val thisWeek = remember { weekStart(LocalDate.now()) }
+    val ringsThisWeek = initial.anchorDay == 0L ||
+        Math.floorMod((thisWeek.toEpochDay() - initial.anchorDay) / 7, 2L) == 0L
+
+    var hour by remember { mutableIntStateOf(initial.hour) }          // always 0-23
+    var minute by remember { mutableIntStateOf(initial.minute) }
+    var days by remember { mutableIntStateOf(initial.days) }
+    var eow by remember { mutableStateOf(initial.everyOtherWeek) }
+    var startNext by remember { mutableStateOf(!ringsThisWeek) }
+    var label by remember { mutableStateOf(initial.label) }
+    var vibrate by remember { mutableStateOf(initial.vibrate) }
+    var snoozeMin by remember { mutableIntStateOf(initial.snoozeMin) }
+    var soundUri by remember { mutableStateOf(initial.soundUri) }
+    var soundName by remember { mutableStateOf(initial.soundName) }
+    var showSound by remember { mutableStateOf(false) }
+    var showSnooze by remember { mutableStateOf(false) }
+    var importing by remember { mutableStateOf(false) }
+
+    /** Remove a song copy imported during this edit if the user replaces / abandons it. */
+    fun releaseImported() { if (soundUri != initial.soundUri) Sounds.deleteImported(ctx, soundUri) }
+    val close = { releaseImported(); onClose() }
+    BackHandler { close() }
+
+    val ringtoneLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        if (r.resultCode == Activity.RESULT_OK) {
+            val uri = r.data?.let { IntentCompat.getParcelableExtra(it, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java) }
+            releaseImported()
+            if (uri == null || uri == Settings.System.DEFAULT_ALARM_ALERT_URI) {
+                soundUri = ""; soundName = ""
+            } else {
+                soundUri = uri.toString(); soundName = Sounds.ringtoneTitle(ctx, uri) ?: "Ringtone"
+            }
+        }
+    }
+    val songLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            importing = true
+            val res = withContext(Dispatchers.IO) { Sounds.importSong(ctx, uri) }
+            importing = false
+            if (res != null) { releaseImported(); soundUri = res.first; soundName = res.second }
+        }
+    }
+
+    fun build() = initial.copy(
+        hour = hour, minute = minute, label = label.trim(), days = days,
+        everyOtherWeek = eow && days != 0,
+        anchorDay = (if (startNext) thisWeek.plusWeeks(1) else thisWeek).toEpochDay(),
+        enabled = true, vibrate = vibrate, soundUri = soundUri, soundName = soundName,
+        snoozeMin = snoozeMin, skipUntil = 0L,
+    )
+
+    val nowMs by produceState(System.currentTimeMillis()) { while (true) { value = System.currentTimeMillis(); delay(1000) } }
+    val nextMs = build().nextTrigger(ZonedDateTime.ofInstant(Instant.ofEpochMilli(nowMs), ZoneId.systemDefault()))
+        ?.toInstant()?.toEpochMilli()
+
+    Column(Modifier.fillMaxSize().background(cs.background).statusBarsPadding()) {
+        // ---- header: title + live countdown ----
+        Column(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(if (isNew) "Add alarm" else "Edit alarm", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            AnimatedContent(
+                targetState = countdownText(nextMs, nowMs),
+                transitionSpec = { (slideInVertically { it / 2 } + fadeIn()) togetherWith (slideOutVertically { -it / 2 } + fadeOut()) },
+                label = "editorCountdown",
+            ) { Text(it, fontSize = 15.sp, color = cs.onSurfaceVariant) }
+        }
+
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+            // ---- looping wheel time picker (12-hour or 24-hour) ----
+            Box(Modifier.fillMaxWidth().height(260.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(26.dp)).background(cs.surfaceContainerHigh))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                    if (use24) {
+                        Wheel(24, hour, { it.toString().padStart(2, '0') }, { hour = it }, Modifier.width(100.dp))
+                        Text(":", fontSize = 38.sp, fontWeight = FontWeight.Bold)
+                        Wheel(60, minute, { it.toString().padStart(2, '0') }, { minute = it }, Modifier.width(100.dp))
+                    } else {
+                        // like Samsung: AM/PM on the left, then hour : minute
+                        Wheel(
+                            2, if (hour >= 12) 1 else 0, { if (it == 0) "AM" else "PM" },
+                            { hour = hour % 12 + (if (it == 1) 12 else 0) },
+                            Modifier.width(84.dp), infinite = false, fontSize = 24.sp,
+                        )
+                        Wheel(
+                            12, if (hour % 12 == 0) 11 else hour % 12 - 1, { "${it + 1}" },
+                            { hour = (it + 1) % 12 + (if (hour >= 12) 12 else 0) }, Modifier.width(92.dp),
+                        )
+                        Text(":", fontSize = 38.sp, fontWeight = FontWeight.Bold)
+                        Wheel(60, minute, { it.toString().padStart(2, '0') }, { minute = it }, Modifier.width(92.dp))
+                        Spacer(Modifier.width(84.dp))
+                    }
+                }
+            }
+
+            // ---- repeat + every other week ----
+            GroupCard {
+                SettingRow("Repeat", daySummary(days))
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    for (i in 0..6) {
+                        val on = (days and (1 shl i)) != 0
+                        val bg by animateColorAsState(if (on) cs.primary else cs.surfaceContainerHigh, label = "pill")
+                        val sc by animateFloatAsState(
+                            if (on) 1.08f else 1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), label = "pillScale",
+                        )
+                        Box(
+                            Modifier.size(40.dp).graphicsLayer { scaleX = sc; scaleY = sc }.clip(CircleShape).background(bg).clickable {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                days = days xor (1 shl i)
+                            },
+                            contentAlignment = Alignment.Center,
+                        ) { Text(dayName(i).take(1), color = if (on) Color.White else cs.onSurface, fontWeight = FontWeight.Bold) }
+                    }
+                }
+                RowDivider()
+                Column(Modifier.animateContentSize(spring(stiffness = Spring.StiffnessMediumLow))) {
+                    SettingRow(
+                        "Every other week", "Rings one week, skips the next, then repeats",
+                        trailing = {
+                            Switch(
+                                checked = eow && days != 0, enabled = days != 0, colors = mrSwitchColors(),
+                                onCheckedChange = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); eow = it },
+                            )
+                        },
+                    )
+                    AnimatedVisibility(eow && days != 0) {
+                        Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)) {
+                            Text("First ringing week", fontSize = 13.sp, color = cs.onSurfaceVariant)
+                            Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(!startNext, { startNext = false }, { Text("This week") })
+                                FilterChip(startNext, { startNext = true }, { Text("Next week") })
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ---- name, sound, vibration, snooze ----
+            GroupCard {
+                TextField(
+                    value = label, onValueChange = { label = it }, singleLine = true,
+                    placeholder = { Text("Alarm name") },
+                    textStyle = androidx.compose.ui.text.TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Medium),
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                        focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+                    ),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                )
+                RowDivider()
+                SettingRow(
+                    "Alarm sound",
+                    if (importing) "Importing song…" else soundName.ifBlank { "Default alarm sound" },
+                    onClick = { showSound = true },
+                )
+                RowDivider()
+                SettingRow(
+                    "Vibration", if (vibrate) "On" else "Off",
+                    onClick = { vibrate = !vibrate; haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
+                    trailing = { Switch(vibrate, { vibrate = it }, colors = mrSwitchColors()) },
+                )
+                RowDivider()
+                SettingRow(
+                    "Snooze", if (snoozeMin == 0) "Off" else "$snoozeMin minutes",
+                    onClick = { showSnooze = true },
+                )
+            }
+
+            if (!isNew) {
+                TextButton(
+                    onClick = onDelete, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = cs.error),
+                ) { Text("Delete alarm", fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+
+        // ---- bottom Cancel / Save ----
+        Row(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            PillButton("Cancel", cs.surfaceContainerHigh, cs.onSurface, Modifier.weight(1f)) { close() }
+            PillButton("Save", cs.primary, Color.White, Modifier.weight(1f), enabled = !importing) {
+                if (initial.soundUri != soundUri) Sounds.deleteImported(ctx, initial.soundUri)
+                onSave(build())
+            }
+        }
+    }
+
+    if (showSound) {
+        AlertDialog(
+            onDismissRequest = { showSound = false },
+            shape = RoundedCornerShape(28.dp),
+            title = { Text("Alarm sound") },
+            text = {
+                Column {
+                    RadioRow("Default alarm sound", "Your phone's default alarm tone", soundUri.isBlank()) {
+                        releaseImported(); soundUri = ""; soundName = ""; showSound = false
+                    }
+                    RadioRow("Device sounds", "Ringtones and alarm tones on your phone", soundUri.isNotBlank() && !soundUri.startsWith("file:")) {
+                        showSound = false
+                        val existing: Uri? = if (soundUri.isBlank() || soundUri.startsWith("file:")) null else Uri.parse(soundUri)
+                        ringtoneLauncher.launch(
+                            Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
+                                putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
+                                putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Alarm sound")
+                                putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                                putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+                                putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, existing)
+                            }
+                        )
+                    }
+                    RadioRow("Choose a song", "Pick an audio file from your device", soundUri.startsWith("file:")) {
+                        showSound = false
+                        songLauncher.launch(arrayOf("audio/*"))
+                    }
+                }
+            },
+            confirmButton = { TextButton({ showSound = false }) { Text("Cancel") } },
+        )
+    }
+
+    if (showSnooze) {
+        AlertDialog(
+            onDismissRequest = { showSnooze = false },
+            shape = RoundedCornerShape(28.dp),
+            title = { Text("Snooze") },
+            text = {
+                Column {
+                    listOf(0, 5, 10, 15, 30).forEach { m ->
+                        RadioRow(if (m == 0) "Off" else "$m minutes", null, snoozeMin == m) { snoozeMin = m; showSnooze = false }
+                    }
+                }
+            },
+            confirmButton = { TextButton({ showSnooze = false }) { Text("Cancel") } },
+        )
+    }
+}

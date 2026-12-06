@@ -1,18 +1,26 @@
-Marking string:m3c_bottom_sheet_pane_title:2131296276 reachable: referenced from base/dex/classes.dex
-Marking string:close_sheet:2131296266 reachable: referenced from base/dex/classes.dex
 Marking id:tag_on_apply_window_listener:2131034182 reachable: referenced from base/dex/classes.dex
 Marking id:tag_window_insets_animation_callback:2131034190 reachable: referenced from base/dex/classes.dex
 Marking id:wrapped_composition_tag:2131034199 reachable: referenced from base/dex/classes.dex
-Marking id:androidx_compose_ui_view_composition_context:2131034150 reachable: referenced from base/dex/classes.dex
-Marking id:compose_view_saveable_id_tag:2131034154 reachable: referenced from base/dex/classes.dex
 Marking id:view_tree_view_model_store_owner:2131034198 reachable: referenced from base/dex/classes.dex
 Marking id:view_tree_saved_state_registry_owner:2131034197 reachable: referenced from base/dex/classes.dex
-Marking style:EdgeToEdgeFloatingDialogWindowTheme:2131361794 reachable: referenced from base/dex/classes.dex
+Marking id:view_tree_on_back_pressed_dispatcher_owner:2131034196 reachable: referenced from base/dex/classes.dex
+Marking id:is_pooling_container_tag:2131034166 reachable: referenced from base/dex/classes.dex
+Marking string:default_popup_window_title:2131296268 reachable: referenced from base/dex/classes.dex
+Marking id:compose_view_saveable_id_tag:2131034154 reachable: referenced from base/dex/classes.dex
+Marking string:tab:2131296339 reachable: referenced from base/dex/classes.dex
+Marking string:switch_role:2131296338 reachable: referenced from base/dex/classes.dex
+Marking id:hide_graphics_layer_in_inspector_tag:2131034159 reachable: referenced from base/dex/classes.dex
 Marking id:hide_in_inspector_tag:2131034161 reachable: referenced from base/dex/classes.dex
+Marking id:tag_unhandled_key_event_manager:2131034188 reachable: referenced from base/dex/classes.dex
+Marking id:report_drawn:2131034175 reachable: referenced from base/dex/classes.dex
+Marking string:androidx_startup:2131296256 reachable: referenced from base/dex/classes.dex
+Marking id:tag_unhandled_key_listeners:2131034189 reachable: referenced from base/dex/classes.dex
 Marking string:m3c_bottom_sheet_collapse_description:2131296272 reachable: referenced from base/dex/classes.dex
 Marking string:m3c_bottom_sheet_dismiss_description:2131296273 reachable: referenced from base/dex/classes.dex
 Marking string:m3c_bottom_sheet_expand_description:2131296275 reachable: referenced from base/dex/classes.dex
-Marking id:pooling_container_listener_holder_tag:2131034174 reachable: referenced from base/dex/classes.dex
+Marking style:DialogWindowTheme:2131361792 reachable: referenced from base/dex/classes.dex
+Marking drawable:ic_stat_alarm:2130968589 reachable: referenced from base/dex/classes.dex
+Marking style:EdgeToEdgeFloatingDialogWindowTheme:2131361794 reachable: referenced from base/dex/classes.dex
 Marking id:view_tree_lifecycle_owner:2131034195 reachable: referenced from base/dex/classes.dex
 Marking id:accessibility_custom_action_0:2131034113 reachable: referenced from base/dex/classes.dex
 Marking id:accessibility_custom_action_1:2131034114 reachable: referenced from base/dex/classes.dex
@@ -54,17 +62,7 @@ Marking string:not_selected:2131296330 reachable: referenced from base/dex/class
 Marking string:template_percent:2131296340 reachable: referenced from base/dex/classes.dex
 Marking string:in_progress:2131296270 reachable: referenced from base/dex/classes.dex
 Marking string:state_empty:2131296334 reachable: referenced from base/dex/classes.dex
-Marking string:androidx_startup:2131296256 reachable: referenced from base/dex/classes.dex
-Marking id:consume_window_insets_tag:2131034155 reachable: referenced from base/dex/classes.dex
-Marking string:m3c_bottom_sheet_drag_handle_description:2131296274 reachable: referenced from base/dex/classes.dex
-Marking string:m3c_dialog:2131296308 reachable: referenced from base/dex/classes.dex
-Marking string:tab:2131296339 reachable: referenced from base/dex/classes.dex
-Marking string:switch_role:2131296338 reachable: referenced from base/dex/classes.dex
-Marking id:tag_unhandled_key_event_manager:2131034188 reachable: referenced from base/dex/classes.dex
-Marking id:tag_unhandled_key_listeners:2131034189 reachable: referenced from base/dex/classes.dex
-Marking id:hide_graphics_layer_in_inspector_tag:2131034159 reachable: referenced from base/dex/classes.dex
-Marking id:view_tree_on_back_pressed_dispatcher_owner:2131034196 reachable: referenced from base/dex/classes.dex
-Marking string:default_popup_window_title:2131296268 reachable: referenced from base/dex/classes.dex
+Marking id:androidx_compose_ui_view_composition_context:2131034150 reachable: referenced from base/dex/classes.dex
 Marking id:tag_screen_reader_focusable:2131034185 reachable: referenced from base/dex/classes.dex
 Marking id:tag_accessibility_heading:2131034180 reachable: referenced from base/dex/classes.dex
 Marking id:tag_accessibility_pane_title:2131034181 reachable: referenced from base/dex/classes.dex
@@ -72,11 +70,14 @@ Marking id:tag_state_description:2131034186 reachable: referenced from base/dex/
 Marking id:tag_accessibility_actions:2131034178 reachable: referenced from base/dex/classes.dex
 Marking id:accessibility_action_clickable_span:2131034112 reachable: referenced from base/dex/classes.dex
 Marking id:tag_accessibility_clickable_spans:2131034179 reachable: referenced from base/dex/classes.dex
+Marking string:m3c_bottom_sheet_pane_title:2131296276 reachable: referenced from base/dex/classes.dex
+Marking string:close_sheet:2131296266 reachable: referenced from base/dex/classes.dex
+Marking id:consume_window_insets_tag:2131034155 reachable: referenced from base/dex/classes.dex
+Marking string:m3c_dialog:2131296308 reachable: referenced from base/dex/classes.dex
 Marking id:inspection_slot_table_set:2131034165 reachable: referenced from base/dex/classes.dex
-Marking style:DialogWindowTheme:2131361792 reachable: referenced from base/dex/classes.dex
 Marking string:default_error_message:2131296267 reachable: referenced from base/dex/classes.dex
-Marking id:is_pooling_container_tag:2131034166 reachable: referenced from base/dex/classes.dex
-Marking id:report_drawn:2131034175 reachable: referenced from base/dex/classes.dex
+Marking string:m3c_bottom_sheet_drag_handle_description:2131296274 reachable: referenced from base/dex/classes.dex
+Marking id:pooling_container_listener_holder_tag:2131034174 reachable: referenced from base/dex/classes.dex
 @com.mr.alarmclock:attr/alpha : reachable=false
 @com.mr.alarmclock:attr/font : reachable=false
 @com.mr.alarmclock:attr/fontProviderAuthority : reachable=false
@@ -99,7 +100,6 @@ Marking id:report_drawn:2131034175 reachable: referenced from base/dex/classes.d
 @com.mr.alarmclock:color/androidx_core_secondary_text_default_material_light : reachable=false
 @com.mr.alarmclock:color/call_notification_answer_color : reachable=false
 @com.mr.alarmclock:color/call_notification_decline_color : reachable=false
-@com.mr.alarmclock:color/ic_launcher_background : reachable=false
 @com.mr.alarmclock:color/notification_action_color_filter : reachable=false
     @com.mr.alarmclock:color/androidx_core_secondary_text_default_material_light
 @com.mr.alarmclock:color/notification_icon_bg_color : reachable=false
@@ -128,14 +128,24 @@ Marking id:report_drawn:2131034175 reachable: referenced from base/dex/classes.d
 @com.mr.alarmclock:dimen/notification_subtext_size : reachable=false
 @com.mr.alarmclock:dimen/notification_top_pad : reachable=false
 @com.mr.alarmclock:dimen/notification_top_pad_large_text : reachable=false
+@com.mr.alarmclock:drawable/$ic_launcher_bg__0 : reachable=false
+@com.mr.alarmclock:drawable/$ic_launcher_bg__1 : reachable=false
+@com.mr.alarmclock:drawable/$ic_launcher_foreground__0 : reachable=false
+@com.mr.alarmclock:drawable/$ic_launcher_foreground__1 : reachable=false
 @com.mr.alarmclock:drawable/ic_call_answer : reachable=false
 @com.mr.alarmclock:drawable/ic_call_answer_low : reachable=false
 @com.mr.alarmclock:drawable/ic_call_answer_video : reachable=false
 @com.mr.alarmclock:drawable/ic_call_answer_video_low : reachable=false
 @com.mr.alarmclock:drawable/ic_call_decline : reachable=false
 @com.mr.alarmclock:drawable/ic_call_decline_low : reachable=false
+@com.mr.alarmclock:drawable/ic_launcher_bg : reachable=false
+    @com.mr.alarmclock:drawable/$ic_launcher_bg__0
+    @com.mr.alarmclock:drawable/$ic_launcher_bg__1
 @com.mr.alarmclock:drawable/ic_launcher_foreground : reachable=false
+    @com.mr.alarmclock:drawable/$ic_launcher_foreground__0
+    @com.mr.alarmclock:drawable/$ic_launcher_foreground__1
 @com.mr.alarmclock:drawable/ic_launcher_monochrome : reachable=false
+@com.mr.alarmclock:drawable/ic_stat_alarm : reachable=true
 @com.mr.alarmclock:drawable/notification_action_background : reachable=false
     @com.mr.alarmclock:color/androidx_core_ripple_material_light
     @com.mr.alarmclock:dimen/compat_button_inset_horizontal_material
@@ -280,11 +290,11 @@ Marking id:report_drawn:2131034175 reachable: referenced from base/dex/classes.d
 @com.mr.alarmclock:layout/notification_template_part_time : reachable=false
     @com.mr.alarmclock:style/TextAppearance_Compat_Notification_Time
 @com.mr.alarmclock:mipmap/ic_launcher : reachable=true
-    @com.mr.alarmclock:color/ic_launcher_background
+    @com.mr.alarmclock:drawable/ic_launcher_bg
     @com.mr.alarmclock:drawable/ic_launcher_foreground
     @com.mr.alarmclock:drawable/ic_launcher_monochrome
 @com.mr.alarmclock:mipmap/ic_launcher_round : reachable=true
-    @com.mr.alarmclock:color/ic_launcher_background
+    @com.mr.alarmclock:drawable/ic_launcher_bg
     @com.mr.alarmclock:drawable/ic_launcher_foreground
     @com.mr.alarmclock:drawable/ic_launcher_monochrome
 @com.mr.alarmclock:string/androidx_startup : reachable=true
@@ -397,6 +407,7 @@ Marking id:report_drawn:2131034175 reachable: referenced from base/dex/classes.d
     @com.mr.alarmclock:dimen/notification_action_text_size
 
 The root reachable resources are:
+ drawable:ic_stat_alarm:2130968589
  id:accessibility_action_clickable_span:2131034112
  id:accessibility_custom_action_0:2131034113
  id:accessibility_custom_action_1:2131034114
@@ -485,10 +496,10 @@ Unused resources are:
  color:androidx_core_secondary_text_default_material_light:2130837505
  color:call_notification_answer_color:2130837506
  color:call_notification_decline_color:2130837507
- color:notification_action_color_filter:2130837509
- color:notification_icon_bg_color:2130837510
- color:vector_tint_color:2130837511
- color:vector_tint_theme_color:2130837512
+ color:notification_action_color_filter:2130837508
+ color:notification_icon_bg_color:2130837509
+ color:vector_tint_color:2130837510
+ color:vector_tint_theme_color:2130837511
  dimen:compat_button_inset_horizontal_material:2130903040
  dimen:compat_button_inset_vertical_material:2130903041
  dimen:compat_button_padding_horizontal_material:2130903042
@@ -511,25 +522,25 @@ Unused resources are:
  dimen:notification_subtext_size:2130903059
  dimen:notification_top_pad:2130903060
  dimen:notification_top_pad_large_text:2130903061
- drawable:ic_call_answer:2130968576
- drawable:ic_call_answer_low:2130968577
- drawable:ic_call_answer_video:2130968578
- drawable:ic_call_answer_video_low:2130968579
- drawable:ic_call_decline:2130968580
- drawable:ic_call_decline_low:2130968581
- drawable:notification_action_background:2130968584
- drawable:notification_bg:2130968585
- drawable:notification_bg_low:2130968586
- drawable:notification_bg_low_normal:2130968587
- drawable:notification_bg_low_pressed:2130968588
- drawable:notification_bg_normal:2130968589
- drawable:notification_bg_normal_pressed:2130968590
- drawable:notification_icon_background:2130968591
- drawable:notification_oversize_large_icon_bg:2130968592
- drawable:notification_template_icon_bg:2130968593
- drawable:notification_template_icon_low_bg:2130968594
- drawable:notification_tile_bg:2130968595
- drawable:notify_panel_notification_icon_bg:2130968596
+ drawable:ic_call_answer:2130968580
+ drawable:ic_call_answer_low:2130968581
+ drawable:ic_call_answer_video:2130968582
+ drawable:ic_call_answer_video_low:2130968583
+ drawable:ic_call_decline:2130968584
+ drawable:ic_call_decline_low:2130968585
+ drawable:notification_action_background:2130968590
+ drawable:notification_bg:2130968591
+ drawable:notification_bg_low:2130968592
+ drawable:notification_bg_low_normal:2130968593
+ drawable:notification_bg_low_pressed:2130968594
+ drawable:notification_bg_normal:2130968595
+ drawable:notification_bg_normal_pressed:2130968596
+ drawable:notification_icon_background:2130968597
+ drawable:notification_oversize_large_icon_bg:2130968598
+ drawable:notification_template_icon_bg:2130968599
+ drawable:notification_template_icon_low_bg:2130968600
+ drawable:notification_tile_bg:2130968601
+ drawable:notify_panel_notification_icon_bg:2130968602
  id:action_container:2131034145
  id:action_divider:2131034146
  id:action_image:2131034147

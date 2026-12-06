@@ -3,6 +3,7 @@ package com.mr.alarmclock
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import java.time.ZonedDateTime
 
@@ -13,7 +14,9 @@ class AlarmReceiver : BroadcastReceiver() {
         val list = AlarmStore.load(c)
         val alarm = list.firstOrNull { it.id == id }
 
-        if (id != AlarmScheduler.TIMER_ID) {
+        if (id == AlarmScheduler.TIMER_ID) {
+            TimerStore.finish(c)
+        } else {
             if (alarm == null) return
             if (!snooze) {
                 if (!alarm.enabled) return
@@ -26,6 +29,7 @@ class AlarmReceiver : BroadcastReceiver() {
                 }
             }
         }
+        NotificationManagerCompat.from(c).cancel(Notifs.upcomingId(id))
 
         val label = if (id == AlarmScheduler.TIMER_ID) "Timer" else alarm?.label?.ifBlank { null } ?: "Alarm"
         ContextCompat.startForegroundService(
@@ -34,6 +38,32 @@ class AlarmReceiver : BroadcastReceiver() {
                 .putExtra(AlarmScheduler.EXTRA_ID, id)
                 .putExtra(AlarmScheduler.EXTRA_LABEL, label)
         )
+    }
+}
+
+/** Shows / skips the "Upcoming alarm" notification. */
+class UpcomingReceiver : BroadcastReceiver() {
+    override fun onReceive(c: Context, i: Intent) {
+        val id = i.getIntExtra(AlarmScheduler.EXTRA_ID, 0)
+        if (i.action == AlarmScheduler.ACTION_SKIP) {
+            AlarmScheduler.skipNext(c, id)
+            return
+        }
+        val a = AlarmStore.load(c).firstOrNull { it.id == id } ?: return
+        if (!a.enabled) return
+        val next = a.nextTrigger() ?: return
+        Notifs.showUpcoming(c, a, next)
+    }
+}
+
+/** Pause / resume / cancel buttons on the running-timer notification. */
+class TimerActionReceiver : BroadcastReceiver() {
+    override fun onReceive(c: Context, i: Intent) {
+        when (i.action) {
+            Notifs.ACT_TIMER_PAUSE -> TimerStore.pause(c)
+            Notifs.ACT_TIMER_RESUME -> TimerStore.resume(c)
+            Notifs.ACT_TIMER_CANCEL -> TimerStore.cancel(c)
+        }
     }
 }
 
