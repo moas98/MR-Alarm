@@ -1,63 +1,125 @@
 # MR Alarm and Clock
 
-An Android alarm and clock app that follows the Samsung Galaxy S25 Ultra (One UI 7) Clock app closely. Built with Kotlin, Jetpack Compose and Material 3.
+<p>
+  <strong>An Android alarm and clock app inspired by the Samsung Galaxy S25 Ultra Clock experience.</strong>
+</p>
+
+<p>
+  <a href="https://github.com/moas98/MR-Alarm/releases/latest">
+    <img src="https://img.shields.io/badge/Download-Latest%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download the latest APK">
+  </a>
+</p>
 
 ## Download
 
-[Download the latest APK release](https://github.com/moas98/MR-Alarm/releases/latest)
+Get the newest Android APK from the [latest release](https://github.com/moas98/MR-Alarm/releases/latest).
 
-## Features
-- **Alarm list** with a large title, live "Alarm in 6 hours 25 minutes" countdown, rounded cards, day letters, toggle switches, long-press to select and delete several alarms, and a top-right "+" and "⋮" menu.
-- **Full-screen Add / Edit alarm page** (hides the bottom bar like Samsung) with a live countdown for the chosen time and Cancel / Save buttons.
-- **Looping wheel pickers:** hours and minutes wrap around (23 → 00, 59 → 00). 12-hour mode has AM/PM on the left like Samsung; 24-hour mode is supported too.
-- **Every other week, per day:** tap a day to select it, **double-tap a day to ring it only every other week** (the day turns orange), or use the "Every other week" switch for all selected days. Days are optional; with none selected the alarm rings once.
-- **Alarm sound per alarm:** device default alarm tone, any ringtone/alarm tone from the phone, or any song from the device. **Snooze** per alarm with an on/off switch and − / + buttons (1 to 30 minutes); the ring screen shows "Snooze" with the number of minutes. Vibration on/off.
-- **Samsung-style notifications:** "Upcoming alarm" 15 minutes before an alarm (with Dismiss to skip just that ring), a ringing alarm with full-screen intent and Snooze / Dismiss, a "Missed alarm" notification, and a running-timer notification with live countdown plus Pause / Resume / Cancel.
-- **Ring screen:** big clock, date, label, animated bell with sound waves, Snooze button and a slide-to-dismiss handle.
-- **World Clock** with an analog clock, **Stopwatch** with a progress ring and laps, **Timer** with presets, +1:00, pause/resume (rings even when the app is closed).
-- **Settings:** time format System / 12-hour / 24-hour (applies everywhere, including notifications).
-- AMOLED black dark mode (`#000000`, cards `#171717`) and light mode, haptic feedback, spring animations throughout.
-- New gradient adaptive launcher icon (clock face with "MR" monogram) plus a monochrome themed variant.
+> [!NOTE]
+> Android may ask you to allow installation from unknown sources because this APK is distributed directly rather than through Google Play.
 
-## Alarm screen over the lock screen
-On Android 14+ a phone that installed the app from a file usually has **full-screen notifications switched off**, so the alarm screen can't open while the phone is locked. The app now shows a warning banner on the Alarm tab with a **Fix** button, and **Settings → Alarm reliability** lists Notifications, Full-screen alarm screen, Exact alarms and Battery, plus a **Test alarm screen** button (rings in 10 seconds: lock the phone and check).
+## Highlights
+
+- **Alarm management** with live countdowns, rounded cards, quick toggles, and multi-alarm selection.
+- **Samsung-inspired alarm editor** with looping 12/24-hour pickers and Cancel/Save actions.
+- **Flexible schedules** for selected weekdays, once-only alarms, or every-other-week rings.
+- **Custom alarm audio** using device tones, ringtones, alarm tones, or imported songs.
+- **Reliable alarm experience** with snooze, vibration, upcoming/missed notifications, and full-screen ringing.
+- **Complete clock tools** including World Clock, Stopwatch, and a persistent Timer.
+- **Modern appearance** with AMOLED and light themes, One UI-inspired styling, haptics, and animations.
+- **Adaptable settings** for 12-hour or 24-hour time across screens and notifications.
+
+## Main screens
+
+| Alarm | World Clock | Stopwatch | Timer |
+| :--- | :--- | :--- | :--- |
+| Create, edit, schedule, and manage alarms. | View analog clocks for cities around the world. | Run lap timing with a progress ring. | Start presets or custom timers that keep ringing. |
+
+## Alarm reliability
+
+On Android 14 and newer, devices can block full-screen alarm screens for apps installed from APK files.
+
+Open **Settings → Alarm reliability** to review and enable:
+
+- Notification access
+- Full-screen alarm screen
+- Exact alarms
+- Unrestricted battery usage
+
+Use **Test alarm screen** to verify the lock-screen experience. The test rings after 10 seconds.
 
 ## Requirements
-- JDK 17, Android SDK (compileSdk 36), Android Studio or the bundled Gradle wrapper
+
+- JDK 17
+- Android SDK with `compileSdk 36`
+- Android Studio or the included Gradle wrapper
 
 ## Build
+
+### Debug APK
+
 ```bash
-./gradlew assembleDebug        # -> app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
 ### Signed release APK
+
 ```bash
-keytool -genkeypair -v -keystore mr-alarm.jks -alias mralarm -keyalg RSA -keysize 2048 -validity 10000
-cp keystore.properties.example keystore.properties   # then edit the passwords
-./gradlew assembleRelease                            # -> app/build/outputs/apk/release/app-release.apk
+keytool -genkeypair -v \
+  -keystore mr-alarm.jks \
+  -alias mralarm \
+  -keyalg RSA \
+  -keysize 2048 \
+  -validity 10000
+
+cp keystore.properties.example keystore.properties
+# Edit keystore.properties with your signing passwords.
+
+./gradlew assembleRelease
 ```
-`keystore.properties`, `local.properties` and `*.jks` are git-ignored. Never commit them.
+
+The release APK is written to `app/build/outputs/apk/release/app-release.apk`.
+
+`keystore.properties`, `local.properties`, and `*.jks` are ignored by Git. Never commit signing secrets.
 
 ## Permissions
-`SCHEDULE_EXACT_ALARM` (Android 12L and below), `USE_EXACT_ALARM` (Android 13+), `USE_FULL_SCREEN_INTENT`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `VIBRATE`.
+
+The app requests the Android capabilities required for reliable alarms and timers:
+
+- `SCHEDULE_EXACT_ALARM`
+- `USE_EXACT_ALARM`
+- `USE_FULL_SCREEN_INTENT`
+- `WAKE_LOCK`
+- `FOREGROUND_SERVICE`
+- `FOREGROUND_SERVICE_MEDIA_PLAYBACK`
+- `POST_NOTIFICATIONS`
+- `RECEIVE_BOOT_COMPLETED`
+- `VIBRATE`
 
 ## Project structure
-```
+
+```text
 app/src/main/java/com/mr/alarmclock/
-  Alarm.kt            alarm model, storage, next-ring logic (every-other-week, skip), AlarmManager scheduling
-  Notifications.kt    channels + Upcoming / Missed / Timer notifications
-  Receivers.kt        alarm, upcoming/skip, timer-action and boot receivers
-  AlarmService.kt     foreground ringing service, ring screen, slide-to-dismiss
-  AlarmScreen.kt      alarm list and cards
-  AlarmEditor.kt      full-screen add/edit page
-  Components.kt       looping wheel, pill buttons, analog clock, helpers
-  Clocks.kt           World Clock, Stopwatch, Timer screens
-  Timer.kt            persistent timer logic shared with notification buttons
-  Settings.kt         time format preference, song import helpers
-  MainActivity.kt     navigation, top actions, select mode, settings
-  Theme.kt            One UI 7 inspired Material 3 theme
+├── Alarm.kt          Alarm model, storage, scheduling, and next-ring logic
+├── Notifications.kt  Upcoming, missed, ringing, and timer notifications
+├── Receivers.kt      Alarm, skip, timer-action, and boot receivers
+├── AlarmService.kt   Foreground ringing service and ring screen
+├── AlarmScreen.kt    Alarm list and multi-select actions
+├── AlarmEditor.kt    Full-screen alarm editor
+├── Components.kt     Pickers, buttons, analog clock, and shared helpers
+├── Clocks.kt         World Clock, Stopwatch, and Timer screens
+├── Timer.kt          Persistent timer state and notification actions
+├── Settings.kt       Time format and audio preference helpers
+├── MainActivity.kt   Navigation and app-level actions
+└── Theme.kt          One UI-inspired Material 3 theme
 ```
 
-## Notes for Samsung phones
-Set the app's battery usage to **Unrestricted** and remove it from "Sleeping apps" so alarms are never delayed. On Android 14+ also allow full-screen notifications for the app.
+## Samsung battery settings
+
+For the most reliable behavior on Samsung phones:
+
+1. Set **Settings → Apps → MR Alarm → Battery** to **Unrestricted**.
+2. Remove the app from any sleeping or deep-sleeping app list.
+3. Allow full-screen notifications on Android 14 or newer.
