@@ -16,6 +16,8 @@ class AlarmReceiver : BroadcastReceiver() {
 
         if (id == AlarmScheduler.TIMER_ID) {
             TimerStore.finish(c)
+        } else if (id == AlarmScheduler.TEST_ID) {
+            // test alarm: nothing stored, just ring
         } else {
             if (alarm == null) return
             if (!snooze) {
@@ -31,7 +33,11 @@ class AlarmReceiver : BroadcastReceiver() {
         }
         NotificationManagerCompat.from(c).cancel(Notifs.upcomingId(id))
 
-        val label = if (id == AlarmScheduler.TIMER_ID) "Timer" else alarm?.label?.ifBlank { null } ?: "Alarm"
+        val label = when (id) {
+            AlarmScheduler.TIMER_ID -> "Timer"
+            AlarmScheduler.TEST_ID -> "Test alarm"
+            else -> alarm?.label?.ifBlank { null } ?: "Alarm"
+        }
         ContextCompat.startForegroundService(
             c,
             Intent(c, AlarmService::class.java)

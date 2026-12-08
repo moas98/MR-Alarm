@@ -22,22 +22,29 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -50,6 +57,11 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
+
+/** Snooze lengths the − / + buttons step through (minutes). */
+private val SNOOZE_STEPS = (1..10).toList() + listOf(15, 20, 25, 30)
+
+private fun minutesText(m: Int) = if (m == 1) "1 minute" else "$m minutes"
 
 @Composable
 private fun GroupCard(content: @Composable ColumnScope.() -> Unit) {
@@ -76,7 +88,7 @@ private fun SettingRow(
                 targetState = value,
                 transitionSpec = { (slideInVertically { it / 2 } + fadeIn()) togetherWith (slideOutVertically { -it / 2 } + fadeOut()) },
                 label = "rowValue",
-            ) { Text(it, fontSize = 14.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(it, fontSize = 14.sp, color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis) }
         }
         trailing?.invoke()
     }
@@ -102,6 +114,16 @@ private fun RadioRow(title: String, subtitle: String?, selected: Boolean, onClic
     }
 }
 
+@Composable
+private fun StepButton(plus: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Box(
+        Modifier.size(52.dp).alpha(if (enabled) 1f else 0.35f).clip(CircleShape).background(cs.surfaceContainerHigh)
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(if (plus) Icons.Rounded.Add else Icons.Rounded.Remove, if (plus) "More minutes" else "Fewer minutes", tint = cs.onSurface) }
+}
+
 /** Full-screen "Add alarm / Edit alarm" page (Samsung Clock style). */
 @Composable
 fun AlarmEditorScreen(
@@ -120,15 +142,15 @@ fun AlarmEditorScreen(
     var hour by remember { mutableIntStateOf(initial.hour) }          // always 0-23
     var minute by remember { mutableIntStateOf(initial.minute) }
     var days by remember { mutableIntStateOf(initial.days) }
-    var eow by remember { mutableStateOf(initial.everyOtherWeek) }
+    var altDays by remember { mutableIntStateOf(initial.altDays and initial.days) }
     var startNext by remember { mutableStateOf(!ringsThisWeek) }
     var label by remember { mutableStateOf(initial.label) }
     var vibrate by remember { mutableStateOf(initial.vibrate) }
-    var snoozeMin by remember { mutableIntStateOf(initial.snoozeMin) }
+    var snoozeOn by remember { mutableStateOf(initial.snoozeMin > 0) }
+    var snoozeVal by remember { mutableIntStateOf(if (initial.snoozeMin > 0) initial.snoozeMin else 10) }
     var soundUri by remember { mutableStateOf(initial.soundUri) }
     var soundName by remember { mutableStateOf(initial.soundName) }
     var showSound by remember { mutableStateOf(false) }
-    var showSnooze by remember { mutableStateOf(false) }
     var importing by remember { mutableStateOf(false) }
 
     /** Remove a song copy imported during this edit if the user replaces / abandons it. */
@@ -156,12 +178,24 @@ fun AlarmEditorScreen(
         }
     }
 
+    // single tap: select / unselect a day.  double tap: ring that day only every other week (orange)
+    fun tapDay(i: Int) {
+        val bit = 1 shl i
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        if ((days and bit) != 0) { days = days and bit.inv(); altDays = altDays and bit.inv() } else days = days or bit
+    }
+    fun doubleTapDay(i: Int) {
+        val bit = 1 shl i
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        if ((days and bit) == 0) { days = days or bit; altDays = altDays or bit } else altDays = altDays xor bit
+    }
+
     fun build() = initial.copy(
         hour = hour, minute = minute, label = label.trim(), days = days,
-        everyOtherWeek = eow && days != 0,
+        altDays = altDays and days,
         anchorDay = (if (startNext) thisWeek.plusWeeks(1) else thisWeek).toEpochDay(),
         enabled = true, vibrate = vibrate, soundUri = soundUri, soundName = soundName,
-        snoozeMin = snoozeMin, skipUntil = 0L,
+        snoozeMin = if (snoozeOn) snoozeVal else 0, skipUntil = 0L,
     )
 
     val nowMs by produceState(System.currentTimeMillis()) { while (true) { value = System.currentTimeMillis(); delay(1000) } }
@@ -193,53 +227,61 @@ fun AlarmEditorScreen(
                         Wheel(
                             2, if (hour >= 12) 1 else 0, { if (it == 0) "AM" else "PM" },
                             { hour = hour % 12 + (if (it == 1) 12 else 0) },
-                            Modifier.width(84.dp), infinite = false, fontSize = 24.sp,
+                            Modifier.width(68.dp), infinite = false, fontSize = 24.sp,
                         )
                         Wheel(
                             12, if (hour % 12 == 0) 11 else hour % 12 - 1, { "${it + 1}" },
-                            { hour = (it + 1) % 12 + (if (hour >= 12) 12 else 0) }, Modifier.width(92.dp),
+                            { hour = (it + 1) % 12 + (if (hour >= 12) 12 else 0) }, Modifier.width(80.dp),
                         )
                         Text(":", fontSize = 38.sp, fontWeight = FontWeight.Bold)
-                        Wheel(60, minute, { it.toString().padStart(2, '0') }, { minute = it }, Modifier.width(92.dp))
-                        Spacer(Modifier.width(84.dp))
+                        Wheel(60, minute, { it.toString().padStart(2, '0') }, { minute = it }, Modifier.width(80.dp))
+                        Spacer(Modifier.width(68.dp))
                     }
                 }
             }
 
-            // ---- repeat + every other week ----
+            // ---- repeat days (double-tap = every other week) ----
             GroupCard {
-                SettingRow("Repeat", daySummary(days))
+                SettingRow("Repeat", daySummary(days, altDays))
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     for (i in 0..6) {
                         val on = (days and (1 shl i)) != 0
-                        val bg by animateColorAsState(if (on) cs.primary else cs.surfaceContainerHigh, label = "pill")
+                        val alt = (altDays and (1 shl i)) != 0
+                        val bg by animateColorAsState(
+                            when { !on -> cs.surfaceContainerHigh; alt -> MROrange; else -> cs.primary }, label = "pill",
+                        )
                         val sc by animateFloatAsState(
                             if (on) 1.08f else 1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), label = "pillScale",
                         )
                         Box(
-                            Modifier.size(40.dp).graphicsLayer { scaleX = sc; scaleY = sc }.clip(CircleShape).background(bg).clickable {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                days = days xor (1 shl i)
-                            },
+                            Modifier.size(40.dp).graphicsLayer { scaleX = sc; scaleY = sc }.clip(CircleShape).background(bg)
+                                .pointerInput(i) { detectTapGestures(onTap = { tapDay(i) }, onDoubleTap = { doubleTapDay(i) }) },
                             contentAlignment = Alignment.Center,
                         ) { Text(dayName(i).take(1), color = if (on) Color.White else cs.onSurface, fontWeight = FontWeight.Bold) }
                     }
                 }
+                Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(10.dp).clip(CircleShape).background(cs.primary))
+                    Text("  Every week", fontSize = 13.sp, color = cs.onSurfaceVariant)
+                    Spacer(Modifier.width(16.dp))
+                    Box(Modifier.size(10.dp).clip(CircleShape).background(MROrange))
+                    Text("  Every other week", fontSize = 13.sp, color = cs.onSurfaceVariant)
+                }
                 RowDivider()
                 Column(Modifier.animateContentSize(spring(stiffness = Spring.StiffnessMediumLow))) {
                     SettingRow(
-                        "Every other week", "Rings one week, skips the next, then repeats",
+                        "Every other week", "Double-tap a day to make only that day alternate, or switch on for all selected days.",
                         trailing = {
                             Switch(
-                                checked = eow && days != 0, enabled = days != 0, colors = mrSwitchColors(),
-                                onCheckedChange = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); eow = it },
+                                checked = days != 0 && altDays == days, enabled = days != 0, colors = mrSwitchColors(),
+                                onCheckedChange = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); altDays = if (it) days else 0 },
                             )
                         },
                     )
-                    AnimatedVisibility(eow && days != 0) {
+                    AnimatedVisibility(altDays != 0) {
                         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)) {
                             Text("First ringing week", fontSize = 13.sp, color = cs.onSurfaceVariant)
                             Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -251,7 +293,7 @@ fun AlarmEditorScreen(
                 }
             }
 
-            // ---- name, sound, vibration, snooze ----
+            // ---- name, sound, vibration ----
             GroupCard {
                 TextField(
                     value = label, onValueChange = { label = it }, singleLine = true,
@@ -275,11 +317,45 @@ fun AlarmEditorScreen(
                     onClick = { vibrate = !vibrate; haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
                     trailing = { Switch(vibrate, { vibrate = it }, colors = mrSwitchColors()) },
                 )
-                RowDivider()
-                SettingRow(
-                    "Snooze", if (snoozeMin == 0) "Off" else "$snoozeMin minutes",
-                    onClick = { showSnooze = true },
-                )
+            }
+
+            // ---- snooze: on/off + minutes with − and + buttons ----
+            GroupCard {
+                Column(Modifier.animateContentSize(spring(stiffness = Spring.StiffnessMediumLow))) {
+                    SettingRow(
+                        "Snooze", if (snoozeOn) "Rings again after ${minutesText(snoozeVal)}" else "Off",
+                        onClick = { snoozeOn = !snoozeOn; haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
+                        trailing = { Switch(snoozeOn, { snoozeOn = it }, colors = mrSwitchColors()) },
+                    )
+                    AnimatedVisibility(snoozeOn) {
+                        val idx = SNOOZE_STEPS.indexOf(snoozeVal).let { if (it >= 0) it else SNOOZE_STEPS.indexOf(10) }
+                        Row(
+                            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            StepButton(plus = false, enabled = idx > 0) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); snoozeVal = SNOOZE_STEPS[idx - 1]
+                            }
+                            AnimatedContent(
+                                targetState = snoozeVal,
+                                modifier = Modifier.weight(1f),
+                                transitionSpec = {
+                                    if (targetState > initialState) (slideInVertically { it } + fadeIn()) togetherWith (slideOutVertically { -it } + fadeOut())
+                                    else (slideInVertically { -it } + fadeIn()) togetherWith (slideOutVertically { it } + fadeOut())
+                                },
+                                label = "snoozeValue",
+                            ) { v ->
+                                Text(
+                                    minutesText(v), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
+                                    fontSize = 24.sp, fontWeight = FontWeight.Bold,
+                                )
+                            }
+                            StepButton(plus = true, enabled = idx < SNOOZE_STEPS.lastIndex) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); snoozeVal = SNOOZE_STEPS[idx + 1]
+                            }
+                        }
+                    }
+                }
             }
 
             if (!isNew) {
@@ -314,7 +390,7 @@ fun AlarmEditorScreen(
                     RadioRow("Default alarm sound", "Your phone's default alarm tone", soundUri.isBlank()) {
                         releaseImported(); soundUri = ""; soundName = ""; showSound = false
                     }
-                    RadioRow("Device sounds", "Ringtones and alarm tones on your phone", soundUri.isNotBlank() && !soundUri.startsWith("file:")) {
+                    RadioRow("Device sounds", "Ringtones and alarm tones", soundUri.isNotBlank() && !soundUri.startsWith("file:")) {
                         showSound = false
                         val existing: Uri? = if (soundUri.isBlank() || soundUri.startsWith("file:")) null else Uri.parse(soundUri)
                         ringtoneLauncher.launch(
@@ -334,22 +410,6 @@ fun AlarmEditorScreen(
                 }
             },
             confirmButton = { TextButton({ showSound = false }) { Text("Cancel") } },
-        )
-    }
-
-    if (showSnooze) {
-        AlertDialog(
-            onDismissRequest = { showSnooze = false },
-            shape = RoundedCornerShape(28.dp),
-            title = { Text("Snooze") },
-            text = {
-                Column {
-                    listOf(0, 5, 10, 15, 30).forEach { m ->
-                        RadioRow(if (m == 0) "Off" else "$m minutes", null, snoozeMin == m) { snoozeMin = m; showSnooze = false }
-                    }
-                }
-            },
-            confirmButton = { TextButton({ showSnooze = false }) { Text("Cancel") } },
         )
     }
 }

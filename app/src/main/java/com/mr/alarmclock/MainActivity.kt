@@ -33,15 +33,19 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.HourglassBottom
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -59,6 +63,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import android.widget.Toast
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -119,6 +124,7 @@ fun MainApp() {
     var selectMode by remember { mutableStateOf(false) }
     val selected = remember { mutableStateListOf<Int>() }
     val use24 = remember(format, resumes) { resolve24(ctx, format) }
+    val setupMessage = remember(resumes) { Health.problem(ctx) }
 
     // alarms change in the background (one-time alarms switch off, notification "Dismiss"): refresh on return
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -221,6 +227,8 @@ fun MainApp() {
                                 },
                                 onToggleSelect = { if (it.id in selected) selected.remove(it.id) else selected.add(it.id) },
                                 onEnabled = { a, on -> persist(a.copy(enabled = on, skipUntil = 0L)) },
+                                setupMessage = setupMessage,
+                                onFixSetup = { Health.fixFirst(ctx) },
                             )
                             1 -> WorldClockScreen(adding = addCity, onAddingChange = { addCity = it })
                             2 -> StopwatchScreen(stopwatch)
@@ -299,7 +307,7 @@ fun MainApp() {
 
         if (showSettings) {
             SettingsSheet(
-                format = format, use24 = use24,
+                format = format, use24 = use24, resumes = resumes,
                 onFormat = { format = it; Prefs.setTimeFormat(ctx, it) },
                 onDismiss = { showSettings = false },
             )
@@ -307,15 +315,59 @@ fun MainApp() {
     }
 }
 
+@Composable
+private fun HealthRow(title: String, detail: String, ok: Boolean, action: String, onFix: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+            if (ok) Icons.Rounded.Check else Icons.Rounded.Warning, null,
+            tint = if (ok) Color(0xFF34C759) else MROrange, modifier = Modifier.size(24.dp),
+        )
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            Text(if (ok) "On" else detail, fontSize = 13.sp, color = cs.onSurfaceVariant)
+        }
+        if (!ok) TextButton(onFix) { Text(action, fontWeight = FontWeight.Bold) }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsSheet(format: Int, use24: Boolean, onFormat: (Int) -> Unit, onDismiss: () -> Unit) {
+fun SettingsSheet(format: Int, use24: Boolean, resumes: Int, onFormat: (Int) -> Unit, onDismiss: () -> Unit) {
     val cs = MaterialTheme.colorScheme
+    val ctx = LocalContext.current.applicationContext
     val haptic = LocalHapticFeedback.current
+    // re-read the system settings every time the user comes back from the Android settings screens
+    val notif = remember(resumes) { Health.notifications(ctx) }
+    val full = remember(resumes) { Health.fullScreen(ctx) }
+    val overlay = remember(resumes) { Health.overlay(ctx) }
+    val exact = remember(resumes) { Health.exactAlarms(ctx) }
+    val battery = remember(resumes) { Health.battery(ctx) }
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = cs.surfaceContainerLow) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 32.dp)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 32.dp)) {
             Text("Settings", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(20.dp))
+            Text("Alarm reliability", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text("All of these should be on so alarms ring on time and open over the lock screen.", fontSize = 13.sp, color = cs.onSurfaceVariant)
+            Spacer(Modifier.height(8.dp))
+            HealthRow("Notifications", "Off. Alarms cannot show on the lock screen", notif, "Allow") { Health.openNotifications(ctx) }
+            HealthRow("Full-screen alarm screen", "Off. The alarm will not open when the phone is locked", full, "Allow") { Health.openFullScreen(ctx) }
+            HealthRow("Display over other apps", "Off. The alarm screen may not open when the phone is locked or off", overlay, "Allow") { Health.openOverlay(ctx) }
+            HealthRow("Exact alarms", "Off. Alarms may ring late", exact, "Allow") { Health.openExact(ctx) }
+            if (Health.isXiaomi()) HealthRow(
+                "Xiaomi extra permissions", "Open and turn on: Show on lock screen, Display pop-up windows while running in the background, Autostart",
+                false, "Open",
+            ) { Health.openXiaomi(ctx) }
+            HealthRow("Battery: Unrestricted", "Recommended: open Battery and choose Unrestricted", battery, "Open") { Health.openBattery(ctx) }
+            Spacer(Modifier.height(8.dp))
+            PillButton("Test alarm screen", cs.primary, Color.White, Modifier.fillMaxWidth()) {
+                AlarmScheduler.scheduleTest(ctx)
+                Toast.makeText(ctx, "Lock your phone now. The alarm rings in 10 seconds.", Toast.LENGTH_LONG).show()
+            }
+            Text("Rings in 10 seconds so you can lock the phone and check that the alarm screen appears.", fontSize = 13.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+
+            Spacer(Modifier.height(24.dp))
             Text("Time format", fontSize = 17.sp, fontWeight = FontWeight.Bold)
             Text("Used for alarms, World Clock, notifications and the ring screen.", fontSize = 13.sp, color = cs.onSurfaceVariant)
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

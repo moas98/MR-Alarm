@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1024" y2="500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B1646"/><stop offset="0.55" stop-color="#1B4FD8"/><stop offset="1" stop-color="#3E91FF"/></linearGradient>
+<radialGradient id="h" cx="180" cy="80" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<clipPath id="ic"><rect x="70" y="70" width="150" height="150" rx="36"/></clipPath></defs>
+<rect width="1024" height="500" fill="url(#g)"/><rect width="1024" height="500" fill="url(#h)"/>
+<g clip-path="url(#ic)"><g transform="translate(70,70) scale(1.3888888888888888)">
+<rect width="108" height="108" fill="url(#bg)"/><rect width="108" height="108" fill="url(#hl)"/>
+<circle cx="35" cy="34" r="9" fill="#FFC247"/><circle cx="73" cy="34" r="9" fill="#FFC247"/>
+<circle cx="54" cy="60" r="27" fill="#000" fill-opacity="0.22"/><circle cx="54" cy="57" r="27" fill="url(#face)"/>
+<circle cx="54" cy="57" r="23.5" fill="none" stroke="#C9D8FF" stroke-width="1.2"/><circle cx="54.00" cy="36.50" r="1.7" fill="#9FB4E6"/><circle cx="64.25" cy="39.25" r="1.0" fill="#9FB4E6"/><circle cx="71.75" cy="46.75" r="1.0" fill="#9FB4E6"/><circle cx="74.50" cy="57.00" r="1.7" fill="#9FB4E6"/><circle cx="71.75" cy="67.25" r="1.0" fill="#9FB4E6"/><circle cx="64.25" cy="74.75" r="1.0" fill="#9FB4E6"/><circle cx="54.00" cy="77.50" r="1.7" fill="#9FB4E6"/><circle cx="43.75" cy="74.75" r="1.0" fill="#9FB4E6"/><circle cx="36.25" cy="67.25" r="1.0" fill="#9FB4E6"/><circle cx="33.50" cy="57.00" r="1.7" fill="#9FB4E6"/><circle cx="36.25" cy="46.75" r="1.0" fill="#9FB4E6"/><circle cx="43.75" cy="39.25" r="1.0" fill="#9FB4E6"/>
+<path d="M41,64L41,50L47,58.5L53,50L53,64 M58,64L58,50L63,50C67,50 68.5,52 68.5,54.7C68.5,57.4 67,59 63,59L58,59M63,59L68.5,64" fill="none" stroke="url(#ink)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B1646"/><stop offset="0.55" stop-color="#1B4FD8"/><stop offset="1" stop-color="#3E91FF"/></linearGradient>
+<radialGradient id="hl" cx="26" cy="22" r="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="face" x1="54" y1="30" x2="54" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8FF"/></linearGradient>
+<linearGradient id="ink" x1="40" y1="50" x2="69" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#3E91FF"/></linearGradient></defs>
+<text x="70" y="312" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="62" font-weight="700" fill="#FFFFFF">MR Alarm</text>
+<text x="70" y="378" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="62" font-weight="700" fill="#FFFFFF">and Clock</text>
+<text x="70" y="430" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="26" font-weight="400" fill="#FFFFFF" opacity=".88">Alarms that ring every other week,</text>
+<text x="70" y="464" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="26" font-weight="400" fill="#FFFFFF" opacity=".88">with your own music.</text>
+<g transform="translate(575,60) rotate(6 200 170)">
+<rect x="0" y="40" width="400" height="170" rx="48" fill="#171717"/>
+<text x="38" y="92" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="21" fill="#8E8E93">Work · Every other week</text>
+<text x="38" y="166" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="70" font-weight="600" fill="#F5F5F5">6:45</text>
+<text x="196" y="166" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="27" font-weight="500" fill="#F5F5F5">AM</text>
+<text x="38" y="198" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="400" fill="#6B6B70">S</text><text x="72" y="198" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="700" fill="#3E91FF">M</text><text x="106" y="198" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="400" fill="#6B6B70">T</text><text x="140" y="198" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="700" fill="#3E91FF">W</text><text x="174" y="198" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="400" fill="#6B6B70">T</text><text x="208" y="198" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="700" fill="#3E91FF">F</text><text x="242" y="198" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="400" fill="#6B6B70">S</text>
+<rect x="296" y="98" width="78" height="48" rx="24" fill="#3E91FF"/><circle cx="350" cy="122" r="18" fill="#fff"/>
+<rect x="30" y="236" width="400" height="170" rx="48" fill="#171717" opacity=".95"/>
+<text x="68" y="288" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="21" fill="#8E8E93">Alarm</text>
+<text x="68" y="362" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="70" font-weight="600" fill="#F5F5F5">7:30</text>
+<text x="226" y="362" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="27" font-weight="500" fill="#F5F5F5">AM</text>
+<rect x="326" y="294" width="78" height="48" rx="24" fill="#3E91FF"/><circle cx="380" cy="318" r="18" fill="#fff"/>
+</g></svg>

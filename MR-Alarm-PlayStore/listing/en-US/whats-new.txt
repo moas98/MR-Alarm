@@ -1,0 +1,5 @@
+• Double-tap a day to ring it only every other week (it turns orange)
+• Snooze with on/off and − / + buttons; the alarm screen shows the minutes
+• Alarm screen now opens over the lock screen: new Fix banner, Settings checklist and Test alarm
+• Looping hour/minute wheels, 12h/24h option, song or ringtone per alarm
+• Upcoming alarm, missed alarm and live timer notifications

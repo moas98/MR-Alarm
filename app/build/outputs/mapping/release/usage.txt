@@ -11855,7 +11855,6 @@ androidx.compose.material.icons.rounded.RemoveCircleKt
 androidx.compose.material.icons.rounded.RemoveCircleOutlineKt
 androidx.compose.material.icons.rounded.RemoveDoneKt
 androidx.compose.material.icons.rounded.RemoveFromQueueKt
-androidx.compose.material.icons.rounded.RemoveKt
 androidx.compose.material.icons.rounded.RemoveModeratorKt
 androidx.compose.material.icons.rounded.RemoveRedEyeKt
 androidx.compose.material.icons.rounded.RemoveRoadKt
@@ -12386,7 +12385,6 @@ androidx.compose.material.icons.rounded.WalletKt
 androidx.compose.material.icons.rounded.WallpaperKt
 androidx.compose.material.icons.rounded.WarehouseKt
 androidx.compose.material.icons.rounded.WarningAmberKt
-androidx.compose.material.icons.rounded.WarningKt
 androidx.compose.material.icons.rounded.WashKt
 androidx.compose.material.icons.rounded.WatchKt
 androidx.compose.material.icons.rounded.WatchLaterKt
@@ -30749,10 +30747,11 @@ com.mr.alarmclock.Alarm:
     public final int component3()
     public final java.lang.String component4()
     public final int component5()
-    public final boolean component6()
+    public final int component6()
     public final long component7()
     public final boolean component8()
     public final boolean component9()
+    public final boolean getEveryOtherWeek()
 com.mr.alarmclock.AlarmReceiver:
     public static final int $stable
 com.mr.alarmclock.AlarmScheduler:
@@ -30766,6 +30765,8 @@ com.mr.alarmclock.AlarmScheduler:
     private static final int FLAGS
     public static final int SKIP_BASE
     private static final int SNOOZE_BASE
+    private static final int TEST_CODE
+    public static final int TEST_ID
     private static final int TIMER_CODE
     public static final int TIMER_ID
     private static final int UPCOMING_BASE
@@ -30780,6 +30781,10 @@ com.mr.alarmclock.BootReceiver:
 com.mr.alarmclock.ComponentsKt$Wheel$1$1$invokeSuspend$$inlined$filter$1$2$1:
     java.lang.Object L$0
     java.lang.Object L$1
+com.mr.alarmclock.ComponentsKt:
+    public static synthetic java.lang.String daySummary$default(int,int,int,java.lang.Object)
+com.mr.alarmclock.Health:
+    public static final int $stable
 com.mr.alarmclock.Notifs:
     public static final int $stable
     public static final java.lang.String ACT_TIMER_CANCEL
@@ -30915,19 +30920,9 @@ kotlin.Result$Companion:
     private final java.lang.Object failure(java.lang.Throwable)
     private final java.lang.Object success(java.lang.Object)
 kotlin.Result:
-    private final java.lang.Object value
-    private synthetic void <init>(java.lang.Object)
-    public static final synthetic kotlin.Result box-impl(java.lang.Object)
-    public boolean equals(java.lang.Object)
-    public static boolean equals-impl(java.lang.Object,java.lang.Object)
     public static final boolean equals-impl0(java.lang.Object,java.lang.Object)
     private static final java.lang.Object getOrNull-impl(java.lang.Object)
     public static synthetic void getValue$annotations()
-    public int hashCode()
-    public static int hashCode-impl(java.lang.Object)
-    public java.lang.String toString()
-    public static java.lang.String toString-impl(java.lang.Object)
-    public final synthetic java.lang.Object unbox-impl()
 kotlin.ResultKt:
     private static final java.lang.Object fold(java.lang.Object,kotlin.jvm.functions.Function1,kotlin.jvm.functions.Function1)
     private static final java.lang.Object getOrDefault(java.lang.Object,java.lang.Object)
@@ -40329,7 +40324,6 @@ androidx.compose.foundation.layout.ColumnMeasurePolicy$placeHelper$1$1:
     public final synthetic int $beforeCrossAxisAlignmentLine
     public final void invoke$3()
 androidx.compose.foundation.layout.ColumnMeasurePolicy:
-    public final androidx.compose.foundation.layout.Arrangement$Top$1 verticalArrangement
     static void <clinit>()
     public static int getCrossAxisPosition()
 androidx.compose.foundation.layout.ColumnScope:
@@ -42522,7 +42516,11 @@ androidx.compose.material.icons.rounded.MoreVertKt:
     static void <clinit>()
 androidx.compose.material.icons.rounded.PublicKt:
     static void <clinit>()
+androidx.compose.material.icons.rounded.RemoveKt:
+    static void <clinit>()
 androidx.compose.material.icons.rounded.TimerKt:
+    static void <clinit>()
+androidx.compose.material.icons.rounded.WarningKt:
     static void <clinit>()
 androidx.compose.material.ripple.AndroidRippleIndicationInstance$onInvalidateRipple$1:
     public final void invoke()
@@ -53054,10 +53052,10 @@ com.google.common.util.concurrent.ListenableFuture
 com.mr.alarmclock.Alarm:
     static void <clinit>()
     public static com.mr.alarmclock.Alarm copy()
+    public final int getAltDays()
     public final long getAnchorDay()
     public final int getDays()
     public static boolean getEnabled()
-    public final boolean getEveryOtherWeek()
     public final int getHour()
     public static int getId()
     public final java.lang.String getLabel()
@@ -53071,9 +53069,11 @@ com.mr.alarmclock.Alarm:
     public static synthetic java.time.ZonedDateTime nextTrigger$default(com.mr.alarmclock.Alarm)
 com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$1$2:
     public final void invoke$84()
-com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$2$2$1:
+com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$2$1$2$1:
+    public final java.lang.Object invoke$7()
+com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$2$3$1:
     public final void invoke$2()
-com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$2$2$2:
+com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$2$3$2:
     public final void invoke$4()
 com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$2:
     public final void invoke$13()
@@ -53081,13 +53081,15 @@ com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$3$5:
     public final void invoke$2()
 com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$3:
     public final void invoke$13()
+com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$4$1$2:
+    public final void invoke$2()
+com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$4$1$3:
+    public final void invoke$4()
+com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$2$2$4:
+    public final void invoke$13()
 com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$4:
     public final void invoke$2()
 com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$5:
-    public final void invoke$2()
-com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$7:
-    public final void invoke$2()
-com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$8:
     public final void invoke$2()
 com.mr.alarmclock.AlarmEditorKt$AlarmEditorScreen$nowMs$2$1:
     public final java.lang.Object invoke$2()
@@ -53101,25 +53103,30 @@ com.mr.alarmclock.AlarmEditorKt$GroupCard$1:
 com.mr.alarmclock.AlarmEditorKt$SettingRow$1$1$2:
     public final void invoke$84()
 com.mr.alarmclock.AlarmEditorKt:
-    public static final int AlarmEditorScreen$lambda$14(androidx.compose.runtime.MutableIntState)
-    public static final void AlarmEditorScreen$lambda$15(androidx.compose.runtime.MutableIntState,int)
-    public static final int AlarmEditorScreen$lambda$17(androidx.compose.runtime.MutableIntState)
-    public static final void AlarmEditorScreen$lambda$18(androidx.compose.runtime.MutableIntState,int)
-    public static final boolean AlarmEditorScreen$lambda$23(androidx.compose.runtime.MutableState)
-    public static final boolean AlarmEditorScreen$lambda$26(androidx.compose.runtime.MutableState)
-    public static final boolean AlarmEditorScreen$lambda$32(androidx.compose.runtime.MutableState)
-    public static final void AlarmEditorScreen$lambda$48(androidx.compose.runtime.MutableState,boolean)
-    public static final boolean AlarmEditorScreen$lambda$50(androidx.compose.runtime.MutableState)
-    public static final long AlarmEditorScreen$lambda$62(androidx.compose.runtime.MutableState)
-    public static final void access$AlarmEditorScreen$lambda$27(androidx.compose.runtime.MutableState,boolean)
-    public static final void access$AlarmEditorScreen$lambda$51(androidx.compose.runtime.MutableState,boolean)
+    public static final int AlarmEditorScreen$lambda$16(androidx.compose.runtime.MutableIntState)
+    public static final void AlarmEditorScreen$lambda$17(androidx.compose.runtime.MutableIntState,int)
+    public static final int AlarmEditorScreen$lambda$19(androidx.compose.runtime.MutableIntState)
+    public static final void AlarmEditorScreen$lambda$20(androidx.compose.runtime.MutableIntState,int)
+    public static final void AlarmEditorScreen$lambda$23(androidx.compose.runtime.MutableIntState,int)
+    public static final void AlarmEditorScreen$lambda$26(androidx.compose.runtime.MutableIntState,int)
+    public static final boolean AlarmEditorScreen$lambda$28(androidx.compose.runtime.MutableState)
+    public static final boolean AlarmEditorScreen$lambda$34(androidx.compose.runtime.MutableState)
+    public static final boolean AlarmEditorScreen$lambda$52(androidx.compose.runtime.MutableState)
+    public static final long AlarmEditorScreen$lambda$64(androidx.compose.runtime.MutableState)
+    public static final void access$AlarmEditorScreen$lambda$29(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$AlarmEditorScreen$lambda$41(androidx.compose.runtime.MutableIntState,int)
+    public static final void access$AlarmEditorScreen$lambda$53(androidx.compose.runtime.MutableState,boolean)
+    public static final java.lang.String access$minutesText(int)
 com.mr.alarmclock.AlarmReceiver:
     static void <clinit>()
 com.mr.alarmclock.AlarmScheduler:
     public static final com.mr.alarmclock.AlarmScheduler INSTANCE
     public static synthetic void schedule$default(android.content.Context,com.mr.alarmclock.Alarm)
     public static void scheduleSnooze()
+    public static void scheduleTest()
     public static void skipNext()
+com.mr.alarmclock.AlarmScreenKt$$InternalSyntheticLambda$7$37b7d1fa4f7d4ecaa47882c06ac51d79c54d1cd891eba5edb1c832d4ce099f43$0:
+    public final synthetic int f$4
 com.mr.alarmclock.AlarmScreenKt$AlarmCard$3$1:
     public final void invoke$4()
 com.mr.alarmclock.AlarmScreenKt$AlarmCard$3$3:
@@ -53132,11 +53139,13 @@ com.mr.alarmclock.AlarmScreenKt$AlarmScreen$1$1$1:
     public final void invoke$85()
 com.mr.alarmclock.AlarmScreenKt$AlarmScreen$1$1$2:
     public final void invoke$85()
-com.mr.alarmclock.AlarmScreenKt$AlarmScreen$1$1$4$1$1:
+com.mr.alarmclock.AlarmScreenKt$AlarmScreen$1$1$3:
+    public final void invoke$85()
+com.mr.alarmclock.AlarmScreenKt$AlarmScreen$1$1$5$1$1:
     public final void invoke()
-com.mr.alarmclock.AlarmScreenKt$AlarmScreen$1$1$4$2$1:
+com.mr.alarmclock.AlarmScreenKt$AlarmScreen$1$1$5$2$1:
     public final void invoke()
-com.mr.alarmclock.AlarmScreenKt$AlarmScreen$1$1$4$3$1:
+com.mr.alarmclock.AlarmScreenKt$AlarmScreen$1$1$5$3$1:
     public final void invoke$33()
 com.mr.alarmclock.AlarmScreenKt$AlarmScreen$lambda$10$lambda$9$$inlined$itemsIndexed$default$1:
     public final java.lang.Object invoke$14()
@@ -53153,6 +53162,7 @@ com.mr.alarmclock.AlarmService:
     public static final int $stable
     public static final com.mr.alarmclock.AlarmService$Companion Companion
     public static android.media.MediaPlayer play()
+    public static void showAnchor()
     public static void startRinging()
     public static final android.app.PendingIntent startRinging$action(com.mr.alarmclock.AlarmService,int,java.lang.String,java.lang.String,int)
 com.mr.alarmclock.AlarmServiceKt$RingScreen$1$1:
@@ -53258,23 +53268,25 @@ com.mr.alarmclock.ComposableSingletons$AlarmEditorKt$lambda-3$1:
 com.mr.alarmclock.ComposableSingletons$AlarmEditorKt$lambda-4$1:
     public final void invoke$89()
 com.mr.alarmclock.ComposableSingletons$AlarmEditorKt$lambda-5$1:
-    public final void invoke$89()
+    public final void invoke$90()
 com.mr.alarmclock.ComposableSingletons$AlarmEditorKt$lambda-6$1:
-    public final void invoke$2()
+    public final void invoke$90()
 com.mr.alarmclock.ComposableSingletons$AlarmEditorKt$lambda-7$1:
-    public final void invoke$89()
-com.mr.alarmclock.ComposableSingletons$AlarmEditorKt$lambda-8$1:
     public final void invoke$2()
 com.mr.alarmclock.ComposableSingletons$AlarmEditorKt:
     public static final com.mr.alarmclock.ComposableSingletons$AlarmEditorKt INSTANCE
     public static kotlin.jvm.functions.Function2 getLambda-1$app_release()
     public static kotlin.jvm.functions.Function2 getLambda-2$app_release()
     public static kotlin.jvm.functions.Function2 getLambda-3$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda-4$app_release()
+    public static kotlin.jvm.functions.Function4 getLambda-4$app_release()
     public static kotlin.jvm.functions.Function3 getLambda-5$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda-6$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda-7$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda-8$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda-6$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda-7$app_release()
+com.mr.alarmclock.ComposableSingletons$AlarmScreenKt$lambda-1$1:
+    public final void invoke$90()
+com.mr.alarmclock.ComposableSingletons$AlarmScreenKt:
+    public static final com.mr.alarmclock.ComposableSingletons$AlarmScreenKt INSTANCE
+    public static kotlin.jvm.functions.Function3 getLambda-1$app_release()
 com.mr.alarmclock.ComposableSingletons$ClocksKt$lambda-1$1:
     public final void invoke$85()
 com.mr.alarmclock.ComposableSingletons$ClocksKt:
@@ -53308,24 +53320,37 @@ com.mr.alarmclock.EditHolder:
     public static boolean isNew()
     public static void setAlarm()
     public static void setNew()
+com.mr.alarmclock.Health:
+    public static final com.mr.alarmclock.Health INSTANCE
+    static void <clinit>()
+    public static boolean battery()
+    public static void fixFirst()
+    public static boolean notifications(android.content.Context)
+    public static void openBattery()
+    public static boolean overlay()
+    public static android.content.SharedPreferences prefs()
+    public static java.lang.String problem()
+    public static boolean xiaomiPending(android.content.Context)
 com.mr.alarmclock.MainActivity:
     public static final int $stable
     static void <clinit>()
     public static void askPermissions()
+com.mr.alarmclock.MainActivityKt$HealthRow$1$2:
+    public final void invoke$90()
 com.mr.alarmclock.MainActivityKt$MainApp$3$1$1$2$2$1$2:
     public final void invoke$2()
 com.mr.alarmclock.MainActivityKt$MainApp$3$1$1$2$2$1$3:
     public final void invoke$2()
 com.mr.alarmclock.MainActivityKt$MainApp$3$1$1$2$2:
-    public final void invoke$89()
+    public final void invoke$90()
 com.mr.alarmclock.MainActivityKt$MainApp$3$1$1$2:
     public final void invoke$88()
 com.mr.alarmclock.MainActivityKt$MainApp$3$1$1:
     public final void invoke$2()
 com.mr.alarmclock.MainActivityKt$MainApp$3$1$2$1$2:
-    public static void invoke$90()
-com.mr.alarmclock.MainActivityKt$MainApp$3$1$2$1$3$1$3:
     public final void invoke$89()
+com.mr.alarmclock.MainActivityKt$MainApp$3$1$2$1$3$1$3:
+    public final void invoke$90()
 com.mr.alarmclock.MainActivityKt$MainApp$3$1$2$1$3$2$2$3:
     public final void invoke$13()
 com.mr.alarmclock.MainActivityKt$MainApp$3$1$2$1$3:
@@ -53340,10 +53365,10 @@ com.mr.alarmclock.MainActivityKt$MainApp$3$1$5:
     public final void invoke$4()
 com.mr.alarmclock.MainActivityKt$MainApp$3:
     public final void invoke$2()
-com.mr.alarmclock.MainActivityKt$SettingsSheet$1$1$1$1$2:
-    public final void invoke$2()
-com.mr.alarmclock.MainActivityKt$SettingsSheet$1$1$3:
+com.mr.alarmclock.MainActivityKt$SettingsSheet$1$1$10:
     public final void invoke$84()
+com.mr.alarmclock.MainActivityKt$SettingsSheet$1$1$8$1$2:
+    public final void invoke$2()
 com.mr.alarmclock.MainActivityKt$SettingsSheet$1:
     public final void invoke$13()
 com.mr.alarmclock.MainActivityKt:
@@ -53455,7 +53480,12 @@ kotlin.Pair:
 kotlin.Result$Companion
 kotlin.Result:
     public static final kotlin.Result$Companion Companion
+    public final java.lang.Object value
     static void <clinit>()
+    public final boolean equals(java.lang.Object)
+    public final int hashCode()
+    public final java.lang.String toString()
+    public static synthetic java.lang.Object unbox-impl()
 kotlin.SafePublicationLazyImpl$$InternalSyntheticBackportWithForwarding$1$c8bcab98836025e86a32ae434ea49a122413c117ff16708b4fda560764723aa2$0
 kotlin.SafePublicationLazyImpl$Companion
 kotlin.SafePublicationLazyImpl

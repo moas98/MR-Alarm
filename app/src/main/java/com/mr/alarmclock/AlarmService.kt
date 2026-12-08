@@ -8,6 +8,7 @@ import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.media.RingtoneManager
 import android.net.Uri
+import android.graphics.PixelFormat
 import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
@@ -15,12 +16,16 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.provider.Settings
+import android.view.Gravity
+import android.view.View
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -62,6 +67,7 @@ class AlarmService : Service() {
     }
 
     private var player: MediaPlayer? = null
+    private var anchor: View? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var curId = 0
     private var curLabel = "Alarm"
@@ -98,13 +104,10 @@ class AlarmService : Service() {
         Notifs.ensureChannels(this)
 
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        val ring = PendingIntent.getActivity(
-            this, 0,
-            Intent(this, RingActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                .putExtra(AlarmScheduler.EXTRA_ID, id).putExtra(AlarmScheduler.EXTRA_LABEL, label),
-            flags
-        )
+        val ringIntent = Intent(this, RingActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            .putExtra(AlarmScheduler.EXTRA_ID, id).putExtra(AlarmScheduler.EXTRA_LABEL, label)
+        val ring = PendingIntent.getActivity(this, 0, ringIntent, flags)
         fun action(a: String, code: Int) = PendingIntent.getService(
             this, code,
             Intent(this, AlarmService::class.java).setAction(a)
@@ -122,12 +125,24 @@ class AlarmService : Service() {
             .setOngoing(true)
             .setFullScreenIntent(ring, true)
             .setContentIntent(ring)
-        if (!isTimer && (alarm?.snoozeMin ?: 10) > 0) b.addAction(0, "Snooze", action(ACTION_SNOOZE, 1))
+        val snoozeMinutes = if (isTimer) 0 else alarm?.snoozeMin ?: 10
+        if (snoozeMinutes > 0) b.addAction(0, "Snooze $snoozeMinutes min", action(ACTION_SNOOZE, 1))
         b.addAction(0, if (isTimer) "Stop" else "Dismiss", action(ACTION_DISMISS, 2))
         ServiceCompat.startForeground(this, 1, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
 
+        // Open the alarm screen directly as well. The notification's full-screen intent is the normal route; this second
+        // route is what makes it appear on phones that block full-screen intents (needs "Display over other apps").
+        showAnchor()
+        runCatching { startActivity(ringIntent) }
+
         wakeLock = getSystemService(PowerManager::class.java)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MRAlarm:ring").apply { acquire(11 * 60_000L) }
+
+        // turn the screen on even if the full-screen intent is not allowed (heads-up with Snooze/Dismiss then shows)
+        @Suppress("DEPRECATION")
+        getSystemService(PowerManager::class.java)
+            .newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "MRAlarm:screen")
+            .acquire(15_000L)
 
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_ALARM)
@@ -174,8 +189,27 @@ class AlarmService : Service() {
         wakeLock = null
     }
 
+    /** 1x1 invisible overlay window: while it is visible Android lets this app start the alarm screen from the background. */
+    private fun showAnchor() {
+        if (anchor != null || !Settings.canDrawOverlays(this)) return
+        val lp = WindowManager.LayoutParams(
+            1, 1, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT,
+        ).apply { gravity = Gravity.TOP or Gravity.START }
+        val v = View(this)
+        runCatching { getSystemService(WindowManager::class.java).addView(v, lp); anchor = v }
+    }
+
+    private fun hideAnchor() {
+        anchor?.let { v -> runCatching { getSystemService(WindowManager::class.java).removeView(v) } }
+        anchor = null
+    }
+
     private fun stopRinging() {
         handler.removeCallbacks(timeout)
+        hideAnchor()
         releaseMedia()
         active.value = false
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -184,6 +218,7 @@ class AlarmService : Service() {
 
     override fun onDestroy() {
         handler.removeCallbacks(timeout)
+        hideAnchor()
         releaseMedia()
         active.value = false
         super.onDestroy()
@@ -280,10 +315,7 @@ fun RingScreen(
         }
         Spacer(Modifier.weight(1f))
         if (snoozeMin > 0) {
-            PillButton(
-                "Snooze · $snoozeMin min", Color.White.copy(alpha = 0.14f), Color.White,
-                Modifier.fillMaxWidth(), onClick = onSnooze,
-            )
+            SnoozeButton(snoozeMin, onSnooze)
             Spacer(Modifier.height(14.dp))
         }
         SlideToDismiss(if (isTimer) "Slide to stop" else "Slide to dismiss", onDismiss)
@@ -333,5 +365,19 @@ fun SlideToDismiss(text: String, onDone: () -> Unit) {
                 },
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Rounded.ChevronRight, null, tint = Color.White, modifier = Modifier.size(34.dp)) }
+    }
+}
+
+/** Two-line snooze button: "Snooze" with the number of minutes under it. */
+@Composable
+fun SnoozeButton(minutes: Int, onClick: () -> Unit) {
+    val haptic = LocalHapticFeedback.current
+    Column(
+        Modifier.fillMaxWidth().height(84.dp).clip(RoundedCornerShape(42.dp)).background(Color.White.copy(alpha = 0.14f))
+            .clickable { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onClick() },
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
+        Text("Snooze", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text(if (minutes == 1) "1 minute" else "$minutes minutes", color = Color.White.copy(alpha = 0.7f), fontSize = 14.sp)
     }
 }

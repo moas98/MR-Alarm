@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -60,6 +62,8 @@ fun AlarmScreen(
     onLongPress: (Alarm) -> Unit,
     onToggleSelect: (Alarm) -> Unit,
     onEnabled: (Alarm, Boolean) -> Unit,
+    setupMessage: String?,
+    onFixSetup: () -> Unit,
 ) {
     val cs = MaterialTheme.colorScheme
     val nowMs by produceState(System.currentTimeMillis()) {
@@ -83,6 +87,11 @@ fun AlarmScreen(
                     },
                     label = "countdown",
                 ) { txt -> Text(txt, fontSize = 16.sp, color = cs.onSurfaceVariant) }
+            }
+        }
+        if (setupMessage != null && !selectMode) {
+            item {
+                SetupBanner(setupMessage, onFixSetup, Modifier.padding(horizontal = 16.dp).staggerIn(0))
             }
         }
         if (alarms.isEmpty()) {
@@ -125,7 +134,11 @@ fun AlarmCard(
     val dim by animateFloatAsState(if (a.enabled) 1f else 0.5f, spring(), label = "dim")
     val bg by animateColorAsState(if (selected) cs.primary.copy(alpha = 0.14f) else cs.surfaceContainer, label = "cardBg")
     val (timeText, suffix) = timeParts(a.hour, a.minute, use24)
-    val subtitle = a.label.ifBlank { "Alarm" } + if (a.everyOtherWeek && a.days != 0) " · Every other week" else ""
+    val subtitle = a.label.ifBlank { "Alarm" } + when {
+        a.days == 0 || a.altDays == 0 -> ""
+        a.altDays == a.days -> " · Every other week"
+        else -> " · Alternating days"
+    }
 
     Row(
         modifier.fillMaxWidth().graphicsLayer { scaleX = press; scaleY = press }
@@ -157,7 +170,10 @@ fun AlarmCard(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     for (i in 0..6) {
                         val on = a.hasDay(i)
-                        val col by animateColorAsState(if (on) cs.primary else cs.onSurfaceVariant.copy(alpha = 0.5f), label = "day")
+                        val alt = (a.altDays and (1 shl i)) != 0
+                        val col by animateColorAsState(
+                            if (on) (if (alt) MROrange else cs.primary) else cs.onSurfaceVariant.copy(alpha = 0.5f), label = "day",
+                        )
                         Text(dayName(i).take(1), fontSize = 15.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal, color = col)
                     }
                 }
@@ -170,5 +186,20 @@ fun AlarmCard(
                 colors = mrSwitchColors(),
             )
         }
+    }
+}
+
+/** Shown on top of the alarm list while a setting can stop alarms from opening or ringing. */
+@Composable
+fun SetupBanner(message: String, onFix: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(MROrange.copy(alpha = 0.16f))
+            .padding(start = 20.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.Warning, null, tint = MROrange)
+        Spacer(Modifier.width(12.dp))
+        Text(message, Modifier.weight(1f), fontSize = 14.sp)
+        TextButton(onFix) { Text("Fix", fontWeight = FontWeight.Bold, color = MROrange) }
     }
 }

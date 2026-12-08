@@ -1,0 +1,36 @@
+MR Alarm and Clock is a clean, fast alarm clock for people who want more control over how they wake up.
+
+EVERY OTHER WEEK, DAY BY DAY
+Tap a day to repeat it every week. Double-tap a day and it turns orange: it rings one week, skips the next week, and keeps alternating. Or switch on "Every other week" for all selected days. Great for alternating work shifts, rotating schedules, shared-custody weeks or bi-weekly classes. Days are optional: leave them empty for a one-time alarm.
+
+YOUR MUSIC, YOUR WAY
+• Use your phone's default alarm sound
+• Pick any ringtone or alarm tone installed on your device
+• Choose a song from your files. It is copied into the app so it keeps working
+• Vibration and snooze are set for each alarm. Snooze has an on/off switch and − / + buttons from 1 to 30 minutes, and the alarm screen shows exactly how many minutes it will snooze
+
+SMOOTH, LOOPING TIME PICKER
+Scroll the hour and minute wheels without limits: 59 flows into 00 and 23 flows into 00. Choose 12-hour (AM/PM), 24-hour, or follow your system setting.
+
+HELPFUL NOTIFICATIONS
+• Upcoming alarm notification 15 minutes before an alarm, with a Dismiss button to skip just that ring
+• Full-screen alarm over the lock screen with snooze and slide to dismiss (Settings has a one-tap check and a test alarm)
+• Missed alarm reminder
+• Live timer notification with Pause and Cancel
+
+ALSO INCLUDED
+• World Clock with an analog clock and your favorite cities
+• Stopwatch with laps
+• Timer with quick presets, +1:00 and pause/resume. It rings even when the app is closed
+
+DESIGN
+Modern Material 3 design with a true-black dark mode, a light mode, large readable type and smooth animations.
+
+PRIVACY
+No account, no ads and no tracking. Your alarms and songs stay on your device.
+
+PERMISSIONS
+MR Alarm and Clock asks for notifications, exact alarms and full-screen notifications so your alarm can ring exactly on time, even when the screen is locked.
+
+TIP
+On some phones, set the app's battery usage to "Unrestricted" so alarms are never delayed.

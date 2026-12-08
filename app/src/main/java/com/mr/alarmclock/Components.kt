@@ -52,12 +52,18 @@ import kotlin.math.sin
 
 fun dayName(i: Int): String = java.text.DateFormatSymbols.getInstance().shortWeekdays[i + 1]
 
-fun daySummary(days: Int): String = when (days) {
-    0 -> "Once"
-    127 -> "Every day"
-    62 -> "Weekdays"
-    65 -> "Weekends"
-    else -> (0..6).filter { (days and (1 shl it)) != 0 }.joinToString(", ") { dayName(it) }
+fun daySummary(days: Int, alt: Int = 0): String {
+    if (days == 0) return "Once"
+    val mark = alt != 0 && alt != days
+    val preset = when (days) { 127 -> "Every day"; 62 -> "Weekdays"; 65 -> "Weekends"; else -> null }
+    val text = if (preset != null && !mark) preset
+    else (0..6).filter { (days and (1 shl it)) != 0 }
+        .joinToString(", ") { dayName(it) + if (mark && (alt and (1 shl it)) != 0) "*" else "" }
+    return when {
+        alt == 0 -> text
+        alt == days -> "$text · every other week"
+        else -> "$text · * every other week"
+    }
 }
 
 fun countdownText(next: Long?, now: Long): String {
@@ -114,7 +120,7 @@ fun PillButton(
     val sc by animateFloatAsState(
         if (pressed) 0.94f else 1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), label = "pill",
     )
-    val bg by animateColorAsState(container.copy(alpha = if (enabled) 1f else 0.4f), label = "pillBg")
+    val bg by animateColorAsState(container.copy(alpha = container.alpha * (if (enabled) 1f else 0.4f)), label = "pillBg")
     Box(
         modifier.height(60.dp).graphicsLayer { scaleX = sc; scaleY = sc }.clip(RoundedCornerShape(30.dp)).background(bg)
             .clickable(interactionSource = interaction, indication = null, enabled = enabled) {

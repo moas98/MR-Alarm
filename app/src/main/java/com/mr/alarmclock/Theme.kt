@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 val MRBlue = Color(0xFF3E91FF)
+/** Colour of a day that rings only every other week. */
+val MROrange = Color(0xFFFF9F0A)
 
 @Composable
 fun MRTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {

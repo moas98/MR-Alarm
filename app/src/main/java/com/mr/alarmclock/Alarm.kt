@@ -14,7 +14,7 @@ import java.time.ZonedDateTime
 
 /**
  * days: bit0 = Sunday ... bit6 = Saturday. 0 = one-time alarm.
- * everyOtherWeek: chosen days ring on "on" weeks only (every 2nd week).
+ * altDays: subset of [days] that ring only every other week (double-tap a day in the editor).
  * anchorDay: epoch-day of the Sunday that starts an "on" week.
  * snoozeMin: 0 = snooze disabled.
  * skipUntil: occurrences up to this instant are skipped ("Dismiss" on the upcoming-alarm notification).
@@ -25,7 +25,7 @@ data class Alarm(
     val minute: Int,
     val label: String = "",
     val days: Int = 0,
-    val everyOtherWeek: Boolean = false,
+    val altDays: Int = 0,
     val anchorDay: Long = 0L,
     val enabled: Boolean = true,
     val vibrate: Boolean = true,
@@ -36,6 +36,9 @@ data class Alarm(
     val skipUntil: Long = 0L,
 ) {
     fun hasDay(i: Int) = (days and (1 shl i)) != 0
+
+    /** True when at least one day alternates weeks. */
+    val everyOtherWeek: Boolean get() = altDays != 0
 
     fun nextTrigger(from: ZonedDateTime = ZonedDateTime.now()): ZonedDateTime? {
         val base = if (skipUntil > from.toInstant().toEpochMilli())
@@ -49,7 +52,7 @@ data class Alarm(
         for (d in 0..30L) {
             val date = base.toLocalDate().plusDays(d)
             if (!hasDay(date.dayOfWeek.value % 7)) continue
-            if (everyOtherWeek) {
+            if ((altDays and (1 shl (date.dayOfWeek.value % 7))) != 0) {
                 val weeks = (weekStart(date).toEpochDay() - anchorDay) / 7
                 if (Math.floorMod(weeks, 2L) != 0L) continue
             }
@@ -73,7 +76,8 @@ object AlarmStore {
             Alarm(
                 id = o.getInt("id"), hour = o.getInt("hour"), minute = o.getInt("minute"),
                 label = o.optString("label"), days = o.optInt("days"),
-                everyOtherWeek = o.optBoolean("eow"), anchorDay = o.optLong("anchor"),
+                altDays = if (o.has("alt")) o.optInt("alt") else if (o.optBoolean("eow")) o.optInt("days") else 0,
+                anchorDay = o.optLong("anchor"),
                 enabled = o.optBoolean("on", true), vibrate = o.optBoolean("vib", true),
                 soundUri = o.optString("sound"), soundName = o.optString("sname"),
                 snoozeMin = o.optInt("snooze", 10), skipUntil = o.optLong("skip"),
@@ -86,7 +90,7 @@ object AlarmStore {
         list.forEach { a ->
             arr.put(
                 JSONObject().put("id", a.id).put("hour", a.hour).put("minute", a.minute)
-                    .put("label", a.label).put("days", a.days).put("eow", a.everyOtherWeek)
+                    .put("label", a.label).put("days", a.days).put("alt", a.altDays)
                     .put("anchor", a.anchorDay).put("on", a.enabled).put("vib", a.vibrate)
                     .put("sound", a.soundUri).put("sname", a.soundName)
                     .put("snooze", a.snoozeMin).put("skip", a.skipUntil)
@@ -104,11 +108,13 @@ object AlarmScheduler {
     const val EXTRA_LABEL = "alarm_label"
     const val EXTRA_SNOOZE = "alarm_snooze"
     const val TIMER_ID = -1
+    const val TEST_ID = -2
     const val UPCOMING_MIN = 15
     private const val SNOOZE_BASE = 100_000
     private const val UPCOMING_BASE = 200_000
     const val SKIP_BASE = 500_000
     private const val TIMER_CODE = 999_999
+    private const val TEST_CODE = 999_998
     private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 
     private fun manager(c: Context) = c.getSystemService(AlarmManager::class.java)
@@ -166,6 +172,10 @@ object AlarmScheduler {
 
     fun scheduleTimer(c: Context, atMillis: Long) =
         setAt(c, atMillis, pending(c, TIMER_CODE, TIMER_ID, "Timer", true))
+
+    /** "Test alarm screen": rings in 10 seconds so you can lock the phone and check the lock-screen alarm. */
+    fun scheduleTest(c: Context) =
+        setAt(c, System.currentTimeMillis() + 10_000L, pending(c, TEST_CODE, TEST_ID, "Test alarm", true))
 
     fun cancelTimer(c: Context) = manager(c).cancel(pending(c, TIMER_CODE, TIMER_ID, "Timer", true))
 

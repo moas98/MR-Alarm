@@ -1,0 +1,8 @@
+01-alarms.png — Alarm list showing three alarm cards with times, day letters and toggle switches, and the countdown to the next alarm.
+02-looping-wheels.png — Add alarm screen with a looping hour and minute wheel picker and AM/PM selector.
+03-every-other-week.png — Alarm settings where Monday rings every week and Wednesday and Friday are orange, meaning they ring every other week, with the next ring date shown.
+04-your-music.png — Alarm settings showing the chosen song, vibration, and a snooze section with minus and plus buttons around 10 minutes.
+05-slide-to-dismiss.png — Full-screen ringing alarm with a large clock, a Snooze button showing 10 minutes and a slide to dismiss handle.
+06-notifications.png — Notification shade showing an upcoming alarm, a running timer with countdown and a missed alarm.
+07-world-clock.png — World Clock in light mode with an analog clock and the time in London and New York.
+08-timer.png — Running timer with a progress ring, a plus one minute button, Cancel and Pause buttons.
