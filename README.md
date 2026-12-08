@@ -2,6 +2,10 @@
 
 An Android alarm and clock app that follows the Samsung Galaxy S25 Ultra (One UI 7) Clock app closely. Built with Kotlin, Jetpack Compose and Material 3.
 
+## Download
+
+[Download the latest APK release](https://github.com/moas98/MR-Alarm/releases/latest)
+
 ## Features
 - **Alarm list** with a large title, live "Alarm in 6 hours 25 minutes" countdown, rounded cards, day letters, toggle switches, long-press to select and delete several alarms, and a top-right "+" and "⋮" menu.
 - **Full-screen Add / Edit alarm page** (hides the bottom bar like Samsung) with a live countdown for the chosen time and Cancel / Save buttons.
