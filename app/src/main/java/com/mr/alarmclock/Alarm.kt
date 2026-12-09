@@ -16,7 +16,7 @@ import java.time.ZonedDateTime
  * days: bit0 = Sunday ... bit6 = Saturday. 0 = one-time alarm.
  * altDays: subset of [days] that ring only every other week (double-tap a day in the editor).
  * anchorDay: epoch-day of the Sunday that starts an "on" week.
- * snoozeMin: 0 = snooze disabled.
+ * snoozeMin: 0 = snooze disabled.   snoozeCount: how many times the alarm may be snoozed (Samsung style).
  * skipUntil: occurrences up to this instant are skipped ("Dismiss" on the upcoming-alarm notification).
  */
 data class Alarm(
@@ -33,6 +33,7 @@ data class Alarm(
     val soundUri: String = "",
     val soundName: String = "",
     val snoozeMin: Int = 10,
+    val snoozeCount: Int = 3,
     val skipUntil: Long = 0L,
 ) {
     fun hasDay(i: Int) = (days and (1 shl i)) != 0
@@ -80,7 +81,7 @@ object AlarmStore {
                 anchorDay = o.optLong("anchor"),
                 enabled = o.optBoolean("on", true), vibrate = o.optBoolean("vib", true),
                 soundUri = o.optString("sound"), soundName = o.optString("sname"),
-                snoozeMin = o.optInt("snooze", 10), skipUntil = o.optLong("skip"),
+                snoozeMin = o.optInt("snooze", 10), snoozeCount = o.optInt("snoozeN", 3), skipUntil = o.optLong("skip"),
             )
         }.sortedWith(compareBy<Alarm>({ it.hour }, { it.minute }))
     }
@@ -93,7 +94,7 @@ object AlarmStore {
                     .put("label", a.label).put("days", a.days).put("alt", a.altDays)
                     .put("anchor", a.anchorDay).put("on", a.enabled).put("vib", a.vibrate)
                     .put("sound", a.soundUri).put("sname", a.soundName)
-                    .put("snooze", a.snoozeMin).put("skip", a.skipUntil)
+                    .put("snooze", a.snoozeMin).put("snoozeN", a.snoozeCount).put("skip", a.skipUntil)
             )
         }
         prefs(c).edit().putString("list", arr.toString()).apply()
@@ -107,6 +108,7 @@ object AlarmScheduler {
     const val EXTRA_ID = "alarm_id"
     const val EXTRA_LABEL = "alarm_label"
     const val EXTRA_SNOOZE = "alarm_snooze"
+    const val EXTRA_USED = "snooze_used"
     const val TIMER_ID = -1
     const val TEST_ID = -2
     const val UPCOMING_MIN = 15
@@ -119,9 +121,9 @@ object AlarmScheduler {
 
     private fun manager(c: Context) = c.getSystemService(AlarmManager::class.java)
 
-    private fun pending(c: Context, code: Int, id: Int, label: String, snooze: Boolean): PendingIntent {
+    private fun pending(c: Context, code: Int, id: Int, label: String, snooze: Boolean, used: Int = 0): PendingIntent {
         val i = Intent(c, AlarmReceiver::class.java).setAction(ACTION_TRIGGER)
-            .putExtra(EXTRA_ID, id).putExtra(EXTRA_LABEL, label).putExtra(EXTRA_SNOOZE, snooze)
+            .putExtra(EXTRA_ID, id).putExtra(EXTRA_LABEL, label).putExtra(EXTRA_SNOOZE, snooze).putExtra(EXTRA_USED, used)
         return PendingIntent.getBroadcast(c, code, i, FLAGS)
     }
 
@@ -166,8 +168,8 @@ object AlarmScheduler {
         schedule(c, updated)
     }
 
-    fun scheduleSnooze(c: Context, id: Int, label: String, minutes: Int) {
-        setAt(c, System.currentTimeMillis() + minutes * 60_000L, pending(c, SNOOZE_BASE + id, id, label, true))
+    fun scheduleSnooze(c: Context, id: Int, label: String, minutes: Int, used: Int) {
+        setAt(c, System.currentTimeMillis() + minutes * 60_000L, pending(c, SNOOZE_BASE + id, id, label, true, used))
     }
 
     fun scheduleTimer(c: Context, atMillis: Long) =

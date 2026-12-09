@@ -43,6 +43,7 @@ class AlarmReceiver : BroadcastReceiver() {
             Intent(c, AlarmService::class.java)
                 .putExtra(AlarmScheduler.EXTRA_ID, id)
                 .putExtra(AlarmScheduler.EXTRA_LABEL, label)
+                .putExtra(AlarmScheduler.EXTRA_USED, i.getIntExtra(AlarmScheduler.EXTRA_USED, 0))
         )
     }
 }

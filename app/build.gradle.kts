@@ -19,8 +19,8 @@ android {
         applicationId = "com.mr.alarmclock"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 7
+        versionName = "1.6"
     }
 
     signingConfigs {
@@ -49,6 +49,24 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+
+    applicationVariants.all {
+        val variant = this
+        variant.outputs.all {
+            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            output.outputFileName = "MR-Alarm-v${variant.versionName}-${variant.buildType.name}.apk"
+        }
+    }
+}
+
+afterEvaluate {
+    tasks.findByName("bundleRelease")?.doLast {
+        val src = file("build/outputs/bundle/release/app-release.aab")
+        val dst = file("build/outputs/bundle/release/MR-Alarm-v${android.defaultConfig.versionName}-release.aab")
+        if (src.exists()) {
+            src.copyTo(dst, overwrite = true)
+        }
+    }
 }
 
 dependencies {

@@ -1,410 +1,410 @@
-Marking id:tag_on_apply_window_listener:2131034182 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_window_insets_animation_callback:2131034190 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:wrapped_composition_tag:2131034199 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:view_tree_view_model_store_owner:2131034198 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:view_tree_saved_state_registry_owner:2131034197 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:view_tree_on_back_pressed_dispatcher_owner:2131034196 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:is_pooling_container_tag:2131034166 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:default_popup_window_title:2131296268 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:compose_view_saveable_id_tag:2131034154 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:tab:2131296339 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:switch_role:2131296338 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:hide_graphics_layer_in_inspector_tag:2131034159 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:hide_in_inspector_tag:2131034161 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_unhandled_key_event_manager:2131034188 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:report_drawn:2131034175 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:androidx_startup:2131296256 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_unhandled_key_listeners:2131034189 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:m3c_bottom_sheet_collapse_description:2131296272 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:m3c_bottom_sheet_dismiss_description:2131296273 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:m3c_bottom_sheet_expand_description:2131296275 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking style:DialogWindowTheme:2131361792 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking drawable:ic_stat_alarm:2130968589 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking style:EdgeToEdgeFloatingDialogWindowTheme:2131361794 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:view_tree_lifecycle_owner:2131034195 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:pooling_container_listener_holder_tag:2131034174 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_0:2131034113 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_1:2131034114 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_2:2131034125 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_3:2131034136 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_4:2131034139 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_5:2131034140 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_6:2131034141 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_7:2131034142 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_8:2131034143 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_9:2131034144 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_10:2131034115 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_11:2131034116 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_12:2131034117 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_13:2131034118 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_14:2131034119 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_15:2131034120 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_16:2131034121 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_17:2131034122 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_18:2131034123 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_19:2131034124 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_20:2131034126 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_21:2131034127 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_22:2131034128 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_23:2131034129 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_24:2131034130 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_25:2131034131 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_26:2131034132 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_27:2131034133 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_28:2131034134 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_29:2131034135 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_30:2131034137 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_custom_action_31:2131034138 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:indeterminate:2131296271 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:state_off:2131296335 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:state_on:2131296336 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:selected:2131296333 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:not_selected:2131296330 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:template_percent:2131296340 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:in_progress:2131296270 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:state_empty:2131296334 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:androidx_compose_ui_view_composition_context:2131034150 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_screen_reader_focusable:2131034185 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_accessibility_heading:2131034180 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_accessibility_pane_title:2131034181 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_state_description:2131034186 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_accessibility_actions:2131034178 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:accessibility_action_clickable_span:2131034112 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_accessibility_clickable_spans:2131034179 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:m3c_bottom_sheet_pane_title:2131296276 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:close_sheet:2131296266 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:consume_window_insets_tag:2131034155 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:m3c_dialog:2131296308 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:inspection_slot_table_set:2131034165 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:default_error_message:2131296267 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:m3c_bottom_sheet_drag_handle_description:2131296274 reachable: referenced from C:\Users\moar9\Documents\GitHub\MR-Alarm\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-@attr/alpha : reachable=false
-@attr/font : reachable=false
-@attr/fontProviderAuthority : reachable=false
-@attr/fontProviderCerts : reachable=false
-@attr/fontProviderFallbackQuery : reachable=false
-@attr/fontProviderFetchStrategy : reachable=false
-@attr/fontProviderFetchTimeout : reachable=false
-@attr/fontProviderPackage : reachable=false
-@attr/fontProviderQuery : reachable=false
-@attr/fontProviderSystemFontFamily : reachable=false
-@attr/fontStyle : reachable=false
-@attr/fontVariationSettings : reachable=false
-@attr/fontWeight : reachable=false
-@attr/lStar : reachable=false
-@attr/nestedScrollViewStyle : reachable=false
-@attr/queryPatterns : reachable=false
-@attr/shortcutMatchRequired : reachable=false
-@attr/ttcIndex : reachable=false
-@color/androidx_core_ripple_material_light : reachable=false
-@color/androidx_core_secondary_text_default_material_light : reachable=false
-@color/call_notification_answer_color : reachable=false
-@color/call_notification_decline_color : reachable=false
-@color/notification_action_color_filter : reachable=false
-    @color/androidx_core_secondary_text_default_material_light
-@color/notification_icon_bg_color : reachable=false
-@color/vector_tint_color : reachable=false
-@color/vector_tint_theme_color : reachable=false
-@color/window_bg : reachable=false
-@dimen/compat_button_inset_horizontal_material : reachable=false
-@dimen/compat_button_inset_vertical_material : reachable=false
-@dimen/compat_button_padding_horizontal_material : reachable=false
-@dimen/compat_button_padding_vertical_material : reachable=false
-@dimen/compat_control_corner_material : reachable=false
-@dimen/compat_notification_large_icon_max_height : reachable=false
-@dimen/compat_notification_large_icon_max_width : reachable=false
-@dimen/notification_action_icon_size : reachable=false
-@dimen/notification_action_text_size : reachable=false
-@dimen/notification_big_circle_margin : reachable=false
-@dimen/notification_content_margin_start : reachable=false
-@dimen/notification_large_icon_height : reachable=false
-@dimen/notification_large_icon_width : reachable=false
-@dimen/notification_main_column_padding_top : reachable=false
-@dimen/notification_media_narrow_margin : reachable=false
-@dimen/notification_right_icon_size : reachable=false
-@dimen/notification_right_side_padding_top : reachable=false
-@dimen/notification_small_icon_background_padding : reachable=false
-@dimen/notification_small_icon_size_as_large : reachable=false
-@dimen/notification_subtext_size : reachable=false
-@dimen/notification_top_pad : reachable=false
-@dimen/notification_top_pad_large_text : reachable=false
-@drawable/$ic_launcher_bg__0 : reachable=false
-@drawable/$ic_launcher_bg__1 : reachable=false
-@drawable/$ic_launcher_foreground__0 : reachable=false
-@drawable/$ic_launcher_foreground__1 : reachable=false
-@drawable/ic_call_answer : reachable=false
-@drawable/ic_call_answer_low : reachable=false
-@drawable/ic_call_answer_video : reachable=false
-@drawable/ic_call_answer_video_low : reachable=false
-@drawable/ic_call_decline : reachable=false
-@drawable/ic_call_decline_low : reachable=false
-@drawable/ic_launcher_bg : reachable=false
-    @drawable/$ic_launcher_bg__0
-    @drawable/$ic_launcher_bg__1
-@drawable/ic_launcher_foreground : reachable=false
-    @drawable/$ic_launcher_foreground__0
-    @drawable/$ic_launcher_foreground__1
-@drawable/ic_launcher_monochrome : reachable=false
-@drawable/ic_stat_alarm : reachable=true
-@drawable/notification_action_background : reachable=false
-    @color/androidx_core_ripple_material_light
-    @dimen/compat_button_inset_horizontal_material
-    @dimen/compat_button_inset_vertical_material
-    @dimen/compat_control_corner_material
-    @dimen/compat_button_padding_horizontal_material
-    @dimen/compat_button_padding_vertical_material
-@drawable/notification_bg : reachable=false
-    @drawable/notification_bg_normal_pressed
-    @drawable/notification_bg_normal
-@drawable/notification_bg_low : reachable=false
-    @drawable/notification_bg_low_pressed
-    @drawable/notification_bg_low_normal
-@drawable/notification_bg_low_normal : reachable=false
-@drawable/notification_bg_low_pressed : reachable=false
-@drawable/notification_bg_normal : reachable=false
-@drawable/notification_bg_normal_pressed : reachable=false
-@drawable/notification_icon_background : reachable=false
-    @color/notification_icon_bg_color
-@drawable/notification_oversize_large_icon_bg : reachable=false
-@drawable/notification_template_icon_bg : reachable=false
-@drawable/notification_template_icon_low_bg : reachable=false
-@drawable/notification_tile_bg : reachable=false
-    @drawable/notify_panel_notification_icon_bg
-@drawable/notify_panel_notification_icon_bg : reachable=false
-@id/accessibility_action_clickable_span : reachable=true
-@id/accessibility_custom_action_0 : reachable=true
-@id/accessibility_custom_action_1 : reachable=true
-@id/accessibility_custom_action_10 : reachable=true
-@id/accessibility_custom_action_11 : reachable=true
-@id/accessibility_custom_action_12 : reachable=true
-@id/accessibility_custom_action_13 : reachable=true
-@id/accessibility_custom_action_14 : reachable=true
-@id/accessibility_custom_action_15 : reachable=true
-@id/accessibility_custom_action_16 : reachable=true
-@id/accessibility_custom_action_17 : reachable=true
-@id/accessibility_custom_action_18 : reachable=true
-@id/accessibility_custom_action_19 : reachable=true
-@id/accessibility_custom_action_2 : reachable=true
-@id/accessibility_custom_action_20 : reachable=true
-@id/accessibility_custom_action_21 : reachable=true
-@id/accessibility_custom_action_22 : reachable=true
-@id/accessibility_custom_action_23 : reachable=true
-@id/accessibility_custom_action_24 : reachable=true
-@id/accessibility_custom_action_25 : reachable=true
-@id/accessibility_custom_action_26 : reachable=true
-@id/accessibility_custom_action_27 : reachable=true
-@id/accessibility_custom_action_28 : reachable=true
-@id/accessibility_custom_action_29 : reachable=true
-@id/accessibility_custom_action_3 : reachable=true
-@id/accessibility_custom_action_30 : reachable=true
-@id/accessibility_custom_action_31 : reachable=true
-@id/accessibility_custom_action_4 : reachable=true
-@id/accessibility_custom_action_5 : reachable=true
-@id/accessibility_custom_action_6 : reachable=true
-@id/accessibility_custom_action_7 : reachable=true
-@id/accessibility_custom_action_8 : reachable=true
-@id/accessibility_custom_action_9 : reachable=true
-@id/action_container : reachable=false
-@id/action_divider : reachable=false
-@id/action_image : reachable=false
-@id/action_text : reachable=false
-@id/actions : reachable=false
-@id/androidx_compose_ui_view_composition_context : reachable=true
-@id/async : reachable=false
-@id/blocking : reachable=false
-@id/chronometer : reachable=false
-@id/compose_view_saveable_id_tag : reachable=true
-@id/consume_window_insets_tag : reachable=true
-@id/dialog_button : reachable=false
-@id/edit_text_id : reachable=false
-@id/forever : reachable=false
-@id/hide_graphics_layer_in_inspector_tag : reachable=true
-@id/hide_ime_id : reachable=false
-@id/hide_in_inspector_tag : reachable=true
-@id/icon : reachable=false
-@id/icon_group : reachable=false
-@id/info : reachable=false
-@id/inspection_slot_table_set : reachable=true
-@id/is_pooling_container_tag : reachable=true
-@id/italic : reachable=false
-@id/line1 : reachable=false
-@id/line3 : reachable=false
-@id/normal : reachable=false
-@id/notification_background : reachable=false
-@id/notification_main_column : reachable=false
-@id/notification_main_column_container : reachable=false
-@id/pooling_container_listener_holder_tag : reachable=true
-@id/report_drawn : reachable=true
-@id/right_icon : reachable=false
-@id/right_side : reachable=false
-@id/tag_accessibility_actions : reachable=true
-@id/tag_accessibility_clickable_spans : reachable=true
-@id/tag_accessibility_heading : reachable=true
-@id/tag_accessibility_pane_title : reachable=true
-@id/tag_on_apply_window_listener : reachable=true
-@id/tag_on_receive_content_listener : reachable=false
-@id/tag_on_receive_content_mime_types : reachable=false
-@id/tag_screen_reader_focusable : reachable=true
-@id/tag_state_description : reachable=true
-@id/tag_transition_group : reachable=false
-@id/tag_unhandled_key_event_manager : reachable=true
-@id/tag_unhandled_key_listeners : reachable=true
-@id/tag_window_insets_animation_callback : reachable=true
-@id/text : reachable=false
-@id/text2 : reachable=false
-@id/time : reachable=false
-@id/title : reachable=false
-@id/view_tree_lifecycle_owner : reachable=true
-@id/view_tree_on_back_pressed_dispatcher_owner : reachable=true
-@id/view_tree_saved_state_registry_owner : reachable=true
-@id/view_tree_view_model_store_owner : reachable=true
-@id/wrapped_composition_tag : reachable=true
-@integer/m3c_window_layout_in_display_cutout_mode : reachable=false
-@integer/status_bar_notification_info_maxnum : reachable=false
-@layout/custom_dialog : reachable=false
-@layout/ime_base_split_test_activity : reachable=false
-@layout/ime_secondary_split_test_activity : reachable=false
-@layout/notification_action : reachable=false
-    @style/Widget_Compat_NotificationActionContainer
-    @dimen/notification_action_icon_size
-    @style/Widget_Compat_NotificationActionText
-@layout/notification_action_tombstone : reachable=false
-    @style/Widget_Compat_NotificationActionContainer
-    @dimen/notification_action_icon_size
-    @style/Widget_Compat_NotificationActionText
-@layout/notification_template_custom_big : reachable=false
-    @dimen/notification_large_icon_width
-    @dimen/notification_large_icon_height
-    @layout/notification_template_icon_group
-    @dimen/notification_right_side_padding_top
-    @layout/notification_template_part_time
-    @layout/notification_template_part_chronometer
-    @style/TextAppearance_Compat_Notification_Info
-@layout/notification_template_icon_group : reachable=false
-    @dimen/notification_large_icon_width
-    @dimen/notification_large_icon_height
-    @dimen/notification_big_circle_margin
-    @dimen/notification_right_icon_size
-@layout/notification_template_part_chronometer : reachable=false
-    @style/TextAppearance_Compat_Notification_Time
-@layout/notification_template_part_time : reachable=false
-    @style/TextAppearance_Compat_Notification_Time
-@mipmap/ic_launcher : reachable=true
-    @drawable/ic_launcher_bg
-    @drawable/ic_launcher_foreground
-    @drawable/ic_launcher_monochrome
-@mipmap/ic_launcher_round : reachable=true
-    @drawable/ic_launcher_bg
-    @drawable/ic_launcher_foreground
-    @drawable/ic_launcher_monochrome
-@string/androidx_startup : reachable=true
-@string/app_name : reachable=true
-@string/call_notification_answer_action : reachable=false
-@string/call_notification_answer_video_action : reachable=false
-@string/call_notification_decline_action : reachable=false
-@string/call_notification_hang_up_action : reachable=false
-@string/call_notification_incoming_text : reachable=false
-@string/call_notification_ongoing_text : reachable=false
-@string/call_notification_screening_text : reachable=false
-@string/close_drawer : reachable=false
-@string/close_sheet : reachable=true
-@string/default_error_message : reachable=true
-@string/default_popup_window_title : reachable=true
-@string/dropdown_menu : reachable=false
-@string/in_progress : reachable=true
-@string/indeterminate : reachable=true
-@string/m3c_bottom_sheet_collapse_description : reachable=true
-@string/m3c_bottom_sheet_dismiss_description : reachable=true
-@string/m3c_bottom_sheet_drag_handle_description : reachable=true
-@string/m3c_bottom_sheet_expand_description : reachable=true
-@string/m3c_bottom_sheet_pane_title : reachable=true
-@string/m3c_date_input_headline : reachable=false
-@string/m3c_date_input_headline_description : reachable=false
-@string/m3c_date_input_invalid_for_pattern : reachable=false
-@string/m3c_date_input_invalid_not_allowed : reachable=false
-@string/m3c_date_input_invalid_year_range : reachable=false
-@string/m3c_date_input_label : reachable=false
-@string/m3c_date_input_no_input_description : reachable=false
-@string/m3c_date_input_title : reachable=false
-@string/m3c_date_picker_headline : reachable=false
-@string/m3c_date_picker_headline_description : reachable=false
-@string/m3c_date_picker_navigate_to_year_description : reachable=false
-@string/m3c_date_picker_no_selection_description : reachable=false
-@string/m3c_date_picker_scroll_to_earlier_years : reachable=false
-@string/m3c_date_picker_scroll_to_later_years : reachable=false
-@string/m3c_date_picker_switch_to_calendar_mode : reachable=false
-@string/m3c_date_picker_switch_to_day_selection : reachable=false
-@string/m3c_date_picker_switch_to_input_mode : reachable=false
-@string/m3c_date_picker_switch_to_next_month : reachable=false
-@string/m3c_date_picker_switch_to_previous_month : reachable=false
-@string/m3c_date_picker_switch_to_year_selection : reachable=false
-@string/m3c_date_picker_title : reachable=false
-@string/m3c_date_picker_today_description : reachable=false
-@string/m3c_date_picker_year_picker_pane_title : reachable=false
-@string/m3c_date_range_input_invalid_range_input : reachable=false
-@string/m3c_date_range_input_title : reachable=false
-@string/m3c_date_range_picker_day_in_range : reachable=false
-@string/m3c_date_range_picker_end_headline : reachable=false
-@string/m3c_date_range_picker_scroll_to_next_month : reachable=false
-@string/m3c_date_range_picker_scroll_to_previous_month : reachable=false
-@string/m3c_date_range_picker_start_headline : reachable=false
-@string/m3c_date_range_picker_title : reachable=false
-@string/m3c_dialog : reachable=true
-@string/m3c_dropdown_menu_collapsed : reachable=false
-@string/m3c_dropdown_menu_expanded : reachable=false
-@string/m3c_dropdown_menu_toggle : reachable=false
-@string/m3c_search_bar_search : reachable=false
-@string/m3c_snackbar_dismiss : reachable=false
-@string/m3c_suggestions_available : reachable=false
-@string/m3c_time_picker_am : reachable=false
-@string/m3c_time_picker_hour : reachable=false
-@string/m3c_time_picker_hour_24h_suffix : reachable=false
-@string/m3c_time_picker_hour_selection : reachable=false
-@string/m3c_time_picker_hour_suffix : reachable=false
-@string/m3c_time_picker_hour_text_field : reachable=false
-@string/m3c_time_picker_minute : reachable=false
-@string/m3c_time_picker_minute_selection : reachable=false
-@string/m3c_time_picker_minute_suffix : reachable=false
-@string/m3c_time_picker_minute_text_field : reachable=false
-@string/m3c_time_picker_period_toggle_description : reachable=false
-@string/m3c_time_picker_pm : reachable=false
-@string/m3c_tooltip_long_press_label : reachable=false
-@string/m3c_tooltip_pane_description : reachable=false
-@string/navigation_menu : reachable=false
-@string/not_selected : reachable=true
-@string/range_end : reachable=false
-@string/range_start : reachable=false
-@string/selected : reachable=true
-@string/state_empty : reachable=true
-@string/state_off : reachable=true
-@string/state_on : reachable=true
-@string/status_bar_notification_info_overflow : reachable=false
-@string/switch_role : reachable=true
-@string/tab : reachable=true
-@string/template_percent : reachable=true
-@string/tooltip_description : reachable=false
-@string/tooltip_label : reachable=false
-@style/DialogWindowTheme : reachable=true
-@style/EdgeToEdgeFloatingDialogTheme : reachable=false
-    @integer/m3c_window_layout_in_display_cutout_mode
-@style/EdgeToEdgeFloatingDialogWindowTheme : reachable=true
-    @style/EdgeToEdgeFloatingDialogTheme
-@style/FloatingDialogTheme : reachable=false
-@style/FloatingDialogWindowTheme : reachable=false
-    @style/FloatingDialogTheme
-@style/TextAppearance_Compat_Notification : reachable=false
-@style/TextAppearance_Compat_Notification_Info : reachable=false
-@style/TextAppearance_Compat_Notification_Line2 : reachable=false
-    @style/TextAppearance_Compat_Notification_Info
-@style/TextAppearance_Compat_Notification_Time : reachable=false
-@style/TextAppearance_Compat_Notification_Title : reachable=false
-@style/Theme_MRAlarm : reachable=true
-    @color/window_bg
-@style/Widget_Compat_NotificationActionContainer : reachable=false
-    @drawable/notification_action_background
-@style/Widget_Compat_NotificationActionText : reachable=false
-    @dimen/notification_action_text_size
-    @color/androidx_core_secondary_text_default_material_light
+Marking id:view_tree_view_model_store_owner:2131034198 reachable: referenced from base/dex/classes.dex
+Marking id:view_tree_saved_state_registry_owner:2131034197 reachable: referenced from base/dex/classes.dex
+Marking id:view_tree_on_back_pressed_dispatcher_owner:2131034196 reachable: referenced from base/dex/classes.dex
+Marking string:default_popup_window_title:2131296268 reachable: referenced from base/dex/classes.dex
+Marking id:compose_view_saveable_id_tag:2131034154 reachable: referenced from base/dex/classes.dex
+Marking string:tab:2131296339 reachable: referenced from base/dex/classes.dex
+Marking string:switch_role:2131296338 reachable: referenced from base/dex/classes.dex
+Marking id:pooling_container_listener_holder_tag:2131034174 reachable: referenced from base/dex/classes.dex
+Marking id:hide_graphics_layer_in_inspector_tag:2131034159 reachable: referenced from base/dex/classes.dex
+Marking id:is_pooling_container_tag:2131034166 reachable: referenced from base/dex/classes.dex
+Marking id:hide_in_inspector_tag:2131034161 reachable: referenced from base/dex/classes.dex
+Marking id:tag_unhandled_key_event_manager:2131034188 reachable: referenced from base/dex/classes.dex
+Marking id:report_drawn:2131034175 reachable: referenced from base/dex/classes.dex
+Marking drawable:ic_stat_alarm:2130968589 reachable: referenced from base/dex/classes.dex
+Marking id:tag_unhandled_key_listeners:2131034189 reachable: referenced from base/dex/classes.dex
+Marking id:androidx_compose_ui_view_composition_context:2131034150 reachable: referenced from base/dex/classes.dex
+Marking string:m3c_bottom_sheet_collapse_description:2131296272 reachable: referenced from base/dex/classes.dex
+Marking string:m3c_bottom_sheet_dismiss_description:2131296273 reachable: referenced from base/dex/classes.dex
+Marking string:m3c_bottom_sheet_expand_description:2131296275 reachable: referenced from base/dex/classes.dex
+Marking style:DialogWindowTheme:2131361792 reachable: referenced from base/dex/classes.dex
+Marking style:EdgeToEdgeFloatingDialogWindowTheme:2131361794 reachable: referenced from base/dex/classes.dex
+Marking id:wrapped_composition_tag:2131034199 reachable: referenced from base/dex/classes.dex
+Marking id:view_tree_lifecycle_owner:2131034195 reachable: referenced from base/dex/classes.dex
+Marking id:tag_on_apply_window_listener:2131034182 reachable: referenced from base/dex/classes.dex
+Marking id:tag_window_insets_animation_callback:2131034190 reachable: referenced from base/dex/classes.dex
+Marking id:inspection_slot_table_set:2131034165 reachable: referenced from base/dex/classes.dex
+Marking string:m3c_bottom_sheet_pane_title:2131296276 reachable: referenced from base/dex/classes.dex
+Marking string:close_sheet:2131296266 reachable: referenced from base/dex/classes.dex
+Marking id:consume_window_insets_tag:2131034155 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_0:2131034113 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_1:2131034114 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_2:2131034125 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_3:2131034136 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_4:2131034139 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_5:2131034140 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_6:2131034141 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_7:2131034142 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_8:2131034143 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_9:2131034144 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_10:2131034115 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_11:2131034116 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_12:2131034117 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_13:2131034118 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_14:2131034119 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_15:2131034120 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_16:2131034121 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_17:2131034122 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_18:2131034123 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_19:2131034124 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_20:2131034126 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_21:2131034127 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_22:2131034128 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_23:2131034129 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_24:2131034130 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_25:2131034131 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_26:2131034132 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_27:2131034133 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_28:2131034134 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_29:2131034135 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_30:2131034137 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_custom_action_31:2131034138 reachable: referenced from base/dex/classes.dex
+Marking string:indeterminate:2131296271 reachable: referenced from base/dex/classes.dex
+Marking string:state_off:2131296335 reachable: referenced from base/dex/classes.dex
+Marking string:state_on:2131296336 reachable: referenced from base/dex/classes.dex
+Marking string:selected:2131296333 reachable: referenced from base/dex/classes.dex
+Marking string:not_selected:2131296330 reachable: referenced from base/dex/classes.dex
+Marking string:template_percent:2131296340 reachable: referenced from base/dex/classes.dex
+Marking string:in_progress:2131296270 reachable: referenced from base/dex/classes.dex
+Marking string:state_empty:2131296334 reachable: referenced from base/dex/classes.dex
+Marking string:m3c_dialog:2131296308 reachable: referenced from base/dex/classes.dex
+Marking string:default_error_message:2131296267 reachable: referenced from base/dex/classes.dex
+Marking string:androidx_startup:2131296256 reachable: referenced from base/dex/classes.dex
+Marking id:tag_screen_reader_focusable:2131034185 reachable: referenced from base/dex/classes.dex
+Marking id:tag_accessibility_heading:2131034180 reachable: referenced from base/dex/classes.dex
+Marking id:tag_accessibility_pane_title:2131034181 reachable: referenced from base/dex/classes.dex
+Marking id:tag_state_description:2131034186 reachable: referenced from base/dex/classes.dex
+Marking id:tag_accessibility_actions:2131034178 reachable: referenced from base/dex/classes.dex
+Marking id:accessibility_action_clickable_span:2131034112 reachable: referenced from base/dex/classes.dex
+Marking id:tag_accessibility_clickable_spans:2131034179 reachable: referenced from base/dex/classes.dex
+Marking string:m3c_bottom_sheet_drag_handle_description:2131296274 reachable: referenced from base/dex/classes.dex
+@com.mr.alarmclock:attr/alpha : reachable=false
+@com.mr.alarmclock:attr/font : reachable=false
+@com.mr.alarmclock:attr/fontProviderAuthority : reachable=false
+@com.mr.alarmclock:attr/fontProviderCerts : reachable=false
+@com.mr.alarmclock:attr/fontProviderFallbackQuery : reachable=false
+@com.mr.alarmclock:attr/fontProviderFetchStrategy : reachable=false
+@com.mr.alarmclock:attr/fontProviderFetchTimeout : reachable=false
+@com.mr.alarmclock:attr/fontProviderPackage : reachable=false
+@com.mr.alarmclock:attr/fontProviderQuery : reachable=false
+@com.mr.alarmclock:attr/fontProviderSystemFontFamily : reachable=false
+@com.mr.alarmclock:attr/fontStyle : reachable=false
+@com.mr.alarmclock:attr/fontVariationSettings : reachable=false
+@com.mr.alarmclock:attr/fontWeight : reachable=false
+@com.mr.alarmclock:attr/lStar : reachable=false
+@com.mr.alarmclock:attr/nestedScrollViewStyle : reachable=false
+@com.mr.alarmclock:attr/queryPatterns : reachable=false
+@com.mr.alarmclock:attr/shortcutMatchRequired : reachable=false
+@com.mr.alarmclock:attr/ttcIndex : reachable=false
+@com.mr.alarmclock:color/androidx_core_ripple_material_light : reachable=false
+@com.mr.alarmclock:color/androidx_core_secondary_text_default_material_light : reachable=false
+@com.mr.alarmclock:color/call_notification_answer_color : reachable=false
+@com.mr.alarmclock:color/call_notification_decline_color : reachable=false
+@com.mr.alarmclock:color/notification_action_color_filter : reachable=false
+    @com.mr.alarmclock:color/androidx_core_secondary_text_default_material_light
+@com.mr.alarmclock:color/notification_icon_bg_color : reachable=false
+@com.mr.alarmclock:color/vector_tint_color : reachable=false
+@com.mr.alarmclock:color/vector_tint_theme_color : reachable=false
+@com.mr.alarmclock:color/window_bg : reachable=false
+@com.mr.alarmclock:dimen/compat_button_inset_horizontal_material : reachable=false
+@com.mr.alarmclock:dimen/compat_button_inset_vertical_material : reachable=false
+@com.mr.alarmclock:dimen/compat_button_padding_horizontal_material : reachable=false
+@com.mr.alarmclock:dimen/compat_button_padding_vertical_material : reachable=false
+@com.mr.alarmclock:dimen/compat_control_corner_material : reachable=false
+@com.mr.alarmclock:dimen/compat_notification_large_icon_max_height : reachable=false
+@com.mr.alarmclock:dimen/compat_notification_large_icon_max_width : reachable=false
+@com.mr.alarmclock:dimen/notification_action_icon_size : reachable=false
+@com.mr.alarmclock:dimen/notification_action_text_size : reachable=false
+@com.mr.alarmclock:dimen/notification_big_circle_margin : reachable=false
+@com.mr.alarmclock:dimen/notification_content_margin_start : reachable=false
+@com.mr.alarmclock:dimen/notification_large_icon_height : reachable=false
+@com.mr.alarmclock:dimen/notification_large_icon_width : reachable=false
+@com.mr.alarmclock:dimen/notification_main_column_padding_top : reachable=false
+@com.mr.alarmclock:dimen/notification_media_narrow_margin : reachable=false
+@com.mr.alarmclock:dimen/notification_right_icon_size : reachable=false
+@com.mr.alarmclock:dimen/notification_right_side_padding_top : reachable=false
+@com.mr.alarmclock:dimen/notification_small_icon_background_padding : reachable=false
+@com.mr.alarmclock:dimen/notification_small_icon_size_as_large : reachable=false
+@com.mr.alarmclock:dimen/notification_subtext_size : reachable=false
+@com.mr.alarmclock:dimen/notification_top_pad : reachable=false
+@com.mr.alarmclock:dimen/notification_top_pad_large_text : reachable=false
+@com.mr.alarmclock:drawable/$ic_launcher_bg__0 : reachable=false
+@com.mr.alarmclock:drawable/$ic_launcher_bg__1 : reachable=false
+@com.mr.alarmclock:drawable/$ic_launcher_foreground__0 : reachable=false
+@com.mr.alarmclock:drawable/$ic_launcher_foreground__1 : reachable=false
+@com.mr.alarmclock:drawable/ic_call_answer : reachable=false
+@com.mr.alarmclock:drawable/ic_call_answer_low : reachable=false
+@com.mr.alarmclock:drawable/ic_call_answer_video : reachable=false
+@com.mr.alarmclock:drawable/ic_call_answer_video_low : reachable=false
+@com.mr.alarmclock:drawable/ic_call_decline : reachable=false
+@com.mr.alarmclock:drawable/ic_call_decline_low : reachable=false
+@com.mr.alarmclock:drawable/ic_launcher_bg : reachable=false
+    @com.mr.alarmclock:drawable/$ic_launcher_bg__0
+    @com.mr.alarmclock:drawable/$ic_launcher_bg__1
+@com.mr.alarmclock:drawable/ic_launcher_foreground : reachable=false
+    @com.mr.alarmclock:drawable/$ic_launcher_foreground__0
+    @com.mr.alarmclock:drawable/$ic_launcher_foreground__1
+@com.mr.alarmclock:drawable/ic_launcher_monochrome : reachable=false
+@com.mr.alarmclock:drawable/ic_stat_alarm : reachable=true
+@com.mr.alarmclock:drawable/notification_action_background : reachable=false
+    @com.mr.alarmclock:color/androidx_core_ripple_material_light
+    @com.mr.alarmclock:dimen/compat_button_inset_horizontal_material
+    @com.mr.alarmclock:dimen/compat_button_inset_vertical_material
+    @com.mr.alarmclock:dimen/compat_control_corner_material
+    @com.mr.alarmclock:dimen/compat_button_padding_vertical_material
+    @com.mr.alarmclock:dimen/compat_button_padding_horizontal_material
+@com.mr.alarmclock:drawable/notification_bg : reachable=false
+    @com.mr.alarmclock:drawable/notification_bg_normal_pressed
+    @com.mr.alarmclock:drawable/notification_bg_normal
+@com.mr.alarmclock:drawable/notification_bg_low : reachable=false
+    @com.mr.alarmclock:drawable/notification_bg_low_pressed
+    @com.mr.alarmclock:drawable/notification_bg_low_normal
+@com.mr.alarmclock:drawable/notification_bg_low_normal : reachable=false
+@com.mr.alarmclock:drawable/notification_bg_low_pressed : reachable=false
+@com.mr.alarmclock:drawable/notification_bg_normal : reachable=false
+@com.mr.alarmclock:drawable/notification_bg_normal_pressed : reachable=false
+@com.mr.alarmclock:drawable/notification_icon_background : reachable=false
+    @com.mr.alarmclock:color/notification_icon_bg_color
+@com.mr.alarmclock:drawable/notification_oversize_large_icon_bg : reachable=false
+@com.mr.alarmclock:drawable/notification_template_icon_bg : reachable=false
+@com.mr.alarmclock:drawable/notification_template_icon_low_bg : reachable=false
+@com.mr.alarmclock:drawable/notification_tile_bg : reachable=false
+    @com.mr.alarmclock:drawable/notify_panel_notification_icon_bg
+@com.mr.alarmclock:drawable/notify_panel_notification_icon_bg : reachable=false
+@com.mr.alarmclock:id/accessibility_action_clickable_span : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_0 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_1 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_10 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_11 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_12 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_13 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_14 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_15 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_16 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_17 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_18 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_19 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_2 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_20 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_21 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_22 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_23 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_24 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_25 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_26 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_27 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_28 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_29 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_3 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_30 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_31 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_4 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_5 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_6 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_7 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_8 : reachable=true
+@com.mr.alarmclock:id/accessibility_custom_action_9 : reachable=true
+@com.mr.alarmclock:id/action_container : reachable=false
+@com.mr.alarmclock:id/action_divider : reachable=false
+@com.mr.alarmclock:id/action_image : reachable=false
+@com.mr.alarmclock:id/action_text : reachable=false
+@com.mr.alarmclock:id/actions : reachable=false
+@com.mr.alarmclock:id/androidx_compose_ui_view_composition_context : reachable=true
+@com.mr.alarmclock:id/async : reachable=false
+@com.mr.alarmclock:id/blocking : reachable=false
+@com.mr.alarmclock:id/chronometer : reachable=false
+@com.mr.alarmclock:id/compose_view_saveable_id_tag : reachable=true
+@com.mr.alarmclock:id/consume_window_insets_tag : reachable=true
+@com.mr.alarmclock:id/dialog_button : reachable=false
+@com.mr.alarmclock:id/edit_text_id : reachable=false
+@com.mr.alarmclock:id/forever : reachable=false
+@com.mr.alarmclock:id/hide_graphics_layer_in_inspector_tag : reachable=true
+@com.mr.alarmclock:id/hide_ime_id : reachable=false
+@com.mr.alarmclock:id/hide_in_inspector_tag : reachable=true
+@com.mr.alarmclock:id/icon : reachable=false
+@com.mr.alarmclock:id/icon_group : reachable=false
+@com.mr.alarmclock:id/info : reachable=false
+@com.mr.alarmclock:id/inspection_slot_table_set : reachable=true
+@com.mr.alarmclock:id/is_pooling_container_tag : reachable=true
+@com.mr.alarmclock:id/italic : reachable=false
+@com.mr.alarmclock:id/line1 : reachable=false
+@com.mr.alarmclock:id/line3 : reachable=false
+@com.mr.alarmclock:id/normal : reachable=false
+@com.mr.alarmclock:id/notification_background : reachable=false
+@com.mr.alarmclock:id/notification_main_column : reachable=false
+@com.mr.alarmclock:id/notification_main_column_container : reachable=false
+@com.mr.alarmclock:id/pooling_container_listener_holder_tag : reachable=true
+@com.mr.alarmclock:id/report_drawn : reachable=true
+@com.mr.alarmclock:id/right_icon : reachable=false
+@com.mr.alarmclock:id/right_side : reachable=false
+@com.mr.alarmclock:id/tag_accessibility_actions : reachable=true
+@com.mr.alarmclock:id/tag_accessibility_clickable_spans : reachable=true
+@com.mr.alarmclock:id/tag_accessibility_heading : reachable=true
+@com.mr.alarmclock:id/tag_accessibility_pane_title : reachable=true
+@com.mr.alarmclock:id/tag_on_apply_window_listener : reachable=true
+@com.mr.alarmclock:id/tag_on_receive_content_listener : reachable=false
+@com.mr.alarmclock:id/tag_on_receive_content_mime_types : reachable=false
+@com.mr.alarmclock:id/tag_screen_reader_focusable : reachable=true
+@com.mr.alarmclock:id/tag_state_description : reachable=true
+@com.mr.alarmclock:id/tag_transition_group : reachable=false
+@com.mr.alarmclock:id/tag_unhandled_key_event_manager : reachable=true
+@com.mr.alarmclock:id/tag_unhandled_key_listeners : reachable=true
+@com.mr.alarmclock:id/tag_window_insets_animation_callback : reachable=true
+@com.mr.alarmclock:id/text : reachable=false
+@com.mr.alarmclock:id/text2 : reachable=false
+@com.mr.alarmclock:id/time : reachable=false
+@com.mr.alarmclock:id/title : reachable=false
+@com.mr.alarmclock:id/view_tree_lifecycle_owner : reachable=true
+@com.mr.alarmclock:id/view_tree_on_back_pressed_dispatcher_owner : reachable=true
+@com.mr.alarmclock:id/view_tree_saved_state_registry_owner : reachable=true
+@com.mr.alarmclock:id/view_tree_view_model_store_owner : reachable=true
+@com.mr.alarmclock:id/wrapped_composition_tag : reachable=true
+@com.mr.alarmclock:integer/m3c_window_layout_in_display_cutout_mode : reachable=false
+@com.mr.alarmclock:integer/status_bar_notification_info_maxnum : reachable=false
+@com.mr.alarmclock:layout/custom_dialog : reachable=false
+@com.mr.alarmclock:layout/ime_base_split_test_activity : reachable=false
+@com.mr.alarmclock:layout/ime_secondary_split_test_activity : reachable=false
+@com.mr.alarmclock:layout/notification_action : reachable=false
+    @com.mr.alarmclock:style/Widget_Compat_NotificationActionContainer
+    @com.mr.alarmclock:dimen/notification_action_icon_size
+    @com.mr.alarmclock:style/Widget_Compat_NotificationActionText
+@com.mr.alarmclock:layout/notification_action_tombstone : reachable=false
+    @com.mr.alarmclock:style/Widget_Compat_NotificationActionContainer
+    @com.mr.alarmclock:dimen/notification_action_icon_size
+    @com.mr.alarmclock:style/Widget_Compat_NotificationActionText
+@com.mr.alarmclock:layout/notification_template_custom_big : reachable=false
+    @com.mr.alarmclock:layout/notification_template_icon_group
+    @com.mr.alarmclock:dimen/notification_large_icon_width
+    @com.mr.alarmclock:dimen/notification_large_icon_height
+    @com.mr.alarmclock:dimen/notification_right_side_padding_top
+    @com.mr.alarmclock:layout/notification_template_part_time
+    @com.mr.alarmclock:layout/notification_template_part_chronometer
+    @com.mr.alarmclock:style/TextAppearance_Compat_Notification_Info
+@com.mr.alarmclock:layout/notification_template_icon_group : reachable=false
+    @com.mr.alarmclock:dimen/notification_large_icon_width
+    @com.mr.alarmclock:dimen/notification_large_icon_height
+    @com.mr.alarmclock:dimen/notification_big_circle_margin
+    @com.mr.alarmclock:dimen/notification_right_icon_size
+@com.mr.alarmclock:layout/notification_template_part_chronometer : reachable=false
+    @com.mr.alarmclock:style/TextAppearance_Compat_Notification_Time
+@com.mr.alarmclock:layout/notification_template_part_time : reachable=false
+    @com.mr.alarmclock:style/TextAppearance_Compat_Notification_Time
+@com.mr.alarmclock:mipmap/ic_launcher : reachable=true
+    @com.mr.alarmclock:drawable/ic_launcher_bg
+    @com.mr.alarmclock:drawable/ic_launcher_foreground
+    @com.mr.alarmclock:drawable/ic_launcher_monochrome
+@com.mr.alarmclock:mipmap/ic_launcher_round : reachable=true
+    @com.mr.alarmclock:drawable/ic_launcher_bg
+    @com.mr.alarmclock:drawable/ic_launcher_foreground
+    @com.mr.alarmclock:drawable/ic_launcher_monochrome
+@com.mr.alarmclock:string/androidx_startup : reachable=true
+@com.mr.alarmclock:string/app_name : reachable=true
+@com.mr.alarmclock:string/call_notification_answer_action : reachable=false
+@com.mr.alarmclock:string/call_notification_answer_video_action : reachable=false
+@com.mr.alarmclock:string/call_notification_decline_action : reachable=false
+@com.mr.alarmclock:string/call_notification_hang_up_action : reachable=false
+@com.mr.alarmclock:string/call_notification_incoming_text : reachable=false
+@com.mr.alarmclock:string/call_notification_ongoing_text : reachable=false
+@com.mr.alarmclock:string/call_notification_screening_text : reachable=false
+@com.mr.alarmclock:string/close_drawer : reachable=false
+@com.mr.alarmclock:string/close_sheet : reachable=true
+@com.mr.alarmclock:string/default_error_message : reachable=true
+@com.mr.alarmclock:string/default_popup_window_title : reachable=true
+@com.mr.alarmclock:string/dropdown_menu : reachable=false
+@com.mr.alarmclock:string/in_progress : reachable=true
+@com.mr.alarmclock:string/indeterminate : reachable=true
+@com.mr.alarmclock:string/m3c_bottom_sheet_collapse_description : reachable=true
+@com.mr.alarmclock:string/m3c_bottom_sheet_dismiss_description : reachable=true
+@com.mr.alarmclock:string/m3c_bottom_sheet_drag_handle_description : reachable=true
+@com.mr.alarmclock:string/m3c_bottom_sheet_expand_description : reachable=true
+@com.mr.alarmclock:string/m3c_bottom_sheet_pane_title : reachable=true
+@com.mr.alarmclock:string/m3c_date_input_headline : reachable=false
+@com.mr.alarmclock:string/m3c_date_input_headline_description : reachable=false
+@com.mr.alarmclock:string/m3c_date_input_invalid_for_pattern : reachable=false
+@com.mr.alarmclock:string/m3c_date_input_invalid_not_allowed : reachable=false
+@com.mr.alarmclock:string/m3c_date_input_invalid_year_range : reachable=false
+@com.mr.alarmclock:string/m3c_date_input_label : reachable=false
+@com.mr.alarmclock:string/m3c_date_input_no_input_description : reachable=false
+@com.mr.alarmclock:string/m3c_date_input_title : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_headline : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_headline_description : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_navigate_to_year_description : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_no_selection_description : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_scroll_to_earlier_years : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_scroll_to_later_years : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_switch_to_calendar_mode : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_switch_to_day_selection : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_switch_to_input_mode : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_switch_to_next_month : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_switch_to_previous_month : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_switch_to_year_selection : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_title : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_today_description : reachable=false
+@com.mr.alarmclock:string/m3c_date_picker_year_picker_pane_title : reachable=false
+@com.mr.alarmclock:string/m3c_date_range_input_invalid_range_input : reachable=false
+@com.mr.alarmclock:string/m3c_date_range_input_title : reachable=false
+@com.mr.alarmclock:string/m3c_date_range_picker_day_in_range : reachable=false
+@com.mr.alarmclock:string/m3c_date_range_picker_end_headline : reachable=false
+@com.mr.alarmclock:string/m3c_date_range_picker_scroll_to_next_month : reachable=false
+@com.mr.alarmclock:string/m3c_date_range_picker_scroll_to_previous_month : reachable=false
+@com.mr.alarmclock:string/m3c_date_range_picker_start_headline : reachable=false
+@com.mr.alarmclock:string/m3c_date_range_picker_title : reachable=false
+@com.mr.alarmclock:string/m3c_dialog : reachable=true
+@com.mr.alarmclock:string/m3c_dropdown_menu_collapsed : reachable=false
+@com.mr.alarmclock:string/m3c_dropdown_menu_expanded : reachable=false
+@com.mr.alarmclock:string/m3c_dropdown_menu_toggle : reachable=false
+@com.mr.alarmclock:string/m3c_search_bar_search : reachable=false
+@com.mr.alarmclock:string/m3c_snackbar_dismiss : reachable=false
+@com.mr.alarmclock:string/m3c_suggestions_available : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_am : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_hour : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_hour_24h_suffix : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_hour_selection : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_hour_suffix : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_hour_text_field : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_minute : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_minute_selection : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_minute_suffix : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_minute_text_field : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_period_toggle_description : reachable=false
+@com.mr.alarmclock:string/m3c_time_picker_pm : reachable=false
+@com.mr.alarmclock:string/m3c_tooltip_long_press_label : reachable=false
+@com.mr.alarmclock:string/m3c_tooltip_pane_description : reachable=false
+@com.mr.alarmclock:string/navigation_menu : reachable=false
+@com.mr.alarmclock:string/not_selected : reachable=true
+@com.mr.alarmclock:string/range_end : reachable=false
+@com.mr.alarmclock:string/range_start : reachable=false
+@com.mr.alarmclock:string/selected : reachable=true
+@com.mr.alarmclock:string/state_empty : reachable=true
+@com.mr.alarmclock:string/state_off : reachable=true
+@com.mr.alarmclock:string/state_on : reachable=true
+@com.mr.alarmclock:string/status_bar_notification_info_overflow : reachable=false
+@com.mr.alarmclock:string/switch_role : reachable=true
+@com.mr.alarmclock:string/tab : reachable=true
+@com.mr.alarmclock:string/template_percent : reachable=true
+@com.mr.alarmclock:string/tooltip_description : reachable=false
+@com.mr.alarmclock:string/tooltip_label : reachable=false
+@com.mr.alarmclock:style/DialogWindowTheme : reachable=true
+@com.mr.alarmclock:style/EdgeToEdgeFloatingDialogTheme : reachable=false
+    @com.mr.alarmclock:integer/m3c_window_layout_in_display_cutout_mode
+@com.mr.alarmclock:style/EdgeToEdgeFloatingDialogWindowTheme : reachable=true
+    @com.mr.alarmclock:style/EdgeToEdgeFloatingDialogTheme
+@com.mr.alarmclock:style/FloatingDialogTheme : reachable=false
+@com.mr.alarmclock:style/FloatingDialogWindowTheme : reachable=false
+    @com.mr.alarmclock:style/FloatingDialogTheme
+@com.mr.alarmclock:style/TextAppearance_Compat_Notification : reachable=false
+@com.mr.alarmclock:style/TextAppearance_Compat_Notification_Info : reachable=false
+@com.mr.alarmclock:style/TextAppearance_Compat_Notification_Line2 : reachable=false
+    @com.mr.alarmclock:style/TextAppearance_Compat_Notification_Info
+@com.mr.alarmclock:style/TextAppearance_Compat_Notification_Time : reachable=false
+@com.mr.alarmclock:style/TextAppearance_Compat_Notification_Title : reachable=false
+@com.mr.alarmclock:style/Theme_MRAlarm : reachable=true
+    @com.mr.alarmclock:color/window_bg
+@com.mr.alarmclock:style/Widget_Compat_NotificationActionContainer : reachable=false
+    @com.mr.alarmclock:drawable/notification_action_background
+@com.mr.alarmclock:style/Widget_Compat_NotificationActionText : reachable=false
+    @com.mr.alarmclock:color/androidx_core_secondary_text_default_material_light
+    @com.mr.alarmclock:dimen/notification_action_text_size
 
 The root reachable resources are:
  drawable:ic_stat_alarm:2130968589

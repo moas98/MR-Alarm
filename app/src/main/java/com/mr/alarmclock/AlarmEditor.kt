@@ -61,7 +61,11 @@ import java.time.ZonedDateTime
 /** Snooze lengths the − / + buttons step through (minutes). */
 private val SNOOZE_STEPS = (1..10).toList() + listOf(15, 20, 25, 30)
 
+/** How many times the alarm may be snoozed. */
+private val SNOOZE_COUNTS = listOf(1, 2, 3, 5, 10)
+
 private fun minutesText(m: Int) = if (m == 1) "1 minute" else "$m minutes"
+private fun timesText(n: Int) = if (n == 1) "1 time" else "$n times"
 
 @Composable
 private fun GroupCard(content: @Composable ColumnScope.() -> Unit) {
@@ -124,6 +128,29 @@ private fun StepButton(plus: Boolean, enabled: Boolean, onClick: () -> Unit) {
     ) { Icon(if (plus) Icons.Rounded.Add else Icons.Rounded.Remove, if (plus) "More minutes" else "Fewer minutes", tint = cs.onSurface) }
 }
 
+/** [ - ]  value  [ + ] (Samsung style stepper). */
+@Composable
+private fun Stepper(
+    value: Int, format: (Int) -> String, canMinus: Boolean, canPlus: Boolean,
+    onMinus: () -> Unit, onPlus: () -> Unit,
+) {
+    Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        StepButton(plus = false, enabled = canMinus, onClick = onMinus)
+        AnimatedContent(
+            targetState = value,
+            modifier = Modifier.weight(1f),
+            transitionSpec = {
+                if (targetState > initialState) (slideInVertically { it } + fadeIn()) togetherWith (slideOutVertically { -it } + fadeOut())
+                else (slideInVertically { -it } + fadeIn()) togetherWith (slideOutVertically { it } + fadeOut())
+            },
+            label = "stepperValue",
+        ) { v ->
+            Text(format(v), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        }
+        StepButton(plus = true, enabled = canPlus, onClick = onPlus)
+    }
+}
+
 /** Full-screen "Add alarm / Edit alarm" page (Samsung Clock style). */
 @Composable
 fun AlarmEditorScreen(
@@ -148,6 +175,7 @@ fun AlarmEditorScreen(
     var vibrate by remember { mutableStateOf(initial.vibrate) }
     var snoozeOn by remember { mutableStateOf(initial.snoozeMin > 0) }
     var snoozeVal by remember { mutableIntStateOf(if (initial.snoozeMin > 0) initial.snoozeMin else 10) }
+    var snoozeTimes by remember { mutableIntStateOf(if (initial.snoozeCount in SNOOZE_COUNTS) initial.snoozeCount else 3) }
     var soundUri by remember { mutableStateOf(initial.soundUri) }
     var soundName by remember { mutableStateOf(initial.soundName) }
     var showSound by remember { mutableStateOf(false) }
@@ -195,7 +223,7 @@ fun AlarmEditorScreen(
         altDays = altDays and days,
         anchorDay = (if (startNext) thisWeek.plusWeeks(1) else thisWeek).toEpochDay(),
         enabled = true, vibrate = vibrate, soundUri = soundUri, soundName = soundName,
-        snoozeMin = if (snoozeOn) snoozeVal else 0, skipUntil = 0L,
+        snoozeMin = if (snoozeOn) snoozeVal else 0, snoozeCount = snoozeTimes, skipUntil = 0L,
     )
 
     val nowMs by produceState(System.currentTimeMillis()) { while (true) { value = System.currentTimeMillis(); delay(1000) } }
@@ -319,40 +347,31 @@ fun AlarmEditorScreen(
                 )
             }
 
-            // ---- snooze: on/off + minutes with − and + buttons ----
+            // ---- snooze (Samsung style): on/off, interval with - / +, repeat count with - / + ----
             GroupCard {
                 Column(Modifier.animateContentSize(spring(stiffness = Spring.StiffnessMediumLow))) {
                     SettingRow(
-                        "Snooze", if (snoozeOn) "Rings again after ${minutesText(snoozeVal)}" else "Off",
+                        "Snooze", if (snoozeOn) "${minutesText(snoozeVal)}, ${timesText(snoozeTimes)}" else "Off",
                         onClick = { snoozeOn = !snoozeOn; haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
                         trailing = { Switch(snoozeOn, { snoozeOn = it }, colors = mrSwitchColors()) },
                     )
                     AnimatedVisibility(snoozeOn) {
-                        val idx = SNOOZE_STEPS.indexOf(snoozeVal).let { if (it >= 0) it else SNOOZE_STEPS.indexOf(10) }
-                        Row(
-                            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 14.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            StepButton(plus = false, enabled = idx > 0) {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); snoozeVal = SNOOZE_STEPS[idx - 1]
-                            }
-                            AnimatedContent(
-                                targetState = snoozeVal,
-                                modifier = Modifier.weight(1f),
-                                transitionSpec = {
-                                    if (targetState > initialState) (slideInVertically { it } + fadeIn()) togetherWith (slideOutVertically { -it } + fadeOut())
-                                    else (slideInVertically { -it } + fadeIn()) togetherWith (slideOutVertically { it } + fadeOut())
-                                },
-                                label = "snoozeValue",
-                            ) { v ->
-                                Text(
-                                    minutesText(v), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
-                                    fontSize = 24.sp, fontWeight = FontWeight.Bold,
-                                )
-                            }
-                            StepButton(plus = true, enabled = idx < SNOOZE_STEPS.lastIndex) {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); snoozeVal = SNOOZE_STEPS[idx + 1]
-                            }
+                        val mi = SNOOZE_STEPS.indexOf(snoozeVal).let { if (it >= 0) it else SNOOZE_STEPS.indexOf(10) }
+                        val ci = SNOOZE_COUNTS.indexOf(snoozeTimes).let { if (it >= 0) it else SNOOZE_COUNTS.indexOf(3) }
+                        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp)) {
+                            Text("Interval", fontSize = 13.sp, color = cs.onSurfaceVariant)
+                            Stepper(
+                                value = snoozeVal, format = ::minutesText, canMinus = mi > 0, canPlus = mi < SNOOZE_STEPS.lastIndex,
+                                onMinus = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); snoozeVal = SNOOZE_STEPS[mi - 1] },
+                                onPlus = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); snoozeVal = SNOOZE_STEPS[mi + 1] },
+                            )
+                            Spacer(Modifier.height(14.dp))
+                            Text("Repeat", fontSize = 13.sp, color = cs.onSurfaceVariant)
+                            Stepper(
+                                value = snoozeTimes, format = ::timesText, canMinus = ci > 0, canPlus = ci < SNOOZE_COUNTS.lastIndex,
+                                onMinus = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); snoozeTimes = SNOOZE_COUNTS[ci - 1] },
+                                onPlus = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); snoozeTimes = SNOOZE_COUNTS[ci + 1] },
+                            )
                         }
                     }
                 }

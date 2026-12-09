@@ -68,6 +68,17 @@ class AlarmService : Service() {
 
     private var player: MediaPlayer? = null
     private var anchor: View? = null
+    private var ringIntent: Intent? = null
+    private var retries = 0
+    private val retry = object : Runnable {
+        override fun run() {
+            // the phone may only allow the alarm screen a moment later (screen just woke up): try again a few times
+            if (!active.value || RingLog.shownSinceFire(this@AlarmService) || retries >= 4) return
+            retries++
+            ringIntent?.let { runCatching { startActivity(it) } }
+            handler.postDelayed(this, 2500L)
+        }
+    }
     private var wakeLock: PowerManager.WakeLock? = null
     private var curId = 0
     private var curLabel = "Alarm"
@@ -83,19 +94,20 @@ class AlarmService : Service() {
         if (intent == null) { stopSelf(); return START_NOT_STICKY }
         val id = intent.getIntExtra(AlarmScheduler.EXTRA_ID, 0)
         val label = intent.getStringExtra(AlarmScheduler.EXTRA_LABEL) ?: "Alarm"
+        val used = intent.getIntExtra(AlarmScheduler.EXTRA_USED, 0)   // how many times this ring was already snoozed
         when (intent.action) {
             ACTION_DISMISS -> stopRinging()
             ACTION_SNOOZE -> {
                 val m = AlarmStore.load(this).firstOrNull { it.id == id }?.snoozeMin?.takeIf { it > 0 } ?: 10
-                AlarmScheduler.scheduleSnooze(this, id, label, m)
+                AlarmScheduler.scheduleSnooze(this, id, label, m, used + 1)
                 stopRinging()
             }
-            else -> startRinging(id, label)
+            else -> startRinging(id, label, used)
         }
         return START_NOT_STICKY
     }
 
-    private fun startRinging(id: Int, label: String) {
+    private fun startRinging(id: Int, label: String, used: Int) {
         releaseMedia()
         curId = id; curLabel = label
         active.value = true
@@ -107,11 +119,13 @@ class AlarmService : Service() {
         val ringIntent = Intent(this, RingActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             .putExtra(AlarmScheduler.EXTRA_ID, id).putExtra(AlarmScheduler.EXTRA_LABEL, label)
+            .putExtra(AlarmScheduler.EXTRA_USED, used)
         val ring = PendingIntent.getActivity(this, 0, ringIntent, flags)
         fun action(a: String, code: Int) = PendingIntent.getService(
             this, code,
             Intent(this, AlarmService::class.java).setAction(a)
-                .putExtra(AlarmScheduler.EXTRA_ID, id).putExtra(AlarmScheduler.EXTRA_LABEL, label),
+                .putExtra(AlarmScheduler.EXTRA_ID, id).putExtra(AlarmScheduler.EXTRA_LABEL, label)
+                .putExtra(AlarmScheduler.EXTRA_USED, used),
             flags
         )
         val timeText = LocalTime.now().format(DateTimeFormatter.ofPattern(if (Prefs.use24(this)) "HH:mm" else "h:mm a"))
@@ -126,14 +140,20 @@ class AlarmService : Service() {
             .setFullScreenIntent(ring, true)
             .setContentIntent(ring)
         val snoozeMinutes = if (isTimer) 0 else alarm?.snoozeMin ?: 10
-        if (snoozeMinutes > 0) b.addAction(0, "Snooze $snoozeMinutes min", action(ACTION_SNOOZE, 1))
+        val canSnooze = snoozeMinutes > 0 && used < (alarm?.snoozeCount ?: 3)
+        if (canSnooze) b.addAction(0, "Snooze $snoozeMinutes min", action(ACTION_SNOOZE, 1))
         b.addAction(0, if (isTimer) "Stop" else "Dismiss", action(ACTION_DISMISS, 2))
         ServiceCompat.startForeground(this, 1, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
 
         // Open the alarm screen directly as well. The notification's full-screen intent is the normal route; this second
         // route is what makes it appear on phones that block full-screen intents (needs "Display over other apps").
         showAnchor()
-        runCatching { startActivity(ringIntent) }
+        val direct = runCatching { startActivity(ringIntent) }.fold({ "ok" }, { "failed (${it.javaClass.simpleName})" })
+        RingLog.fired(this, id, direct)
+        this.ringIntent = ringIntent
+        retries = 0
+        handler.removeCallbacks(retry)
+        handler.postDelayed(retry, 2000L)
 
         wakeLock = getSystemService(PowerManager::class.java)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MRAlarm:ring").apply { acquire(11 * 60_000L) }
@@ -209,6 +229,7 @@ class AlarmService : Service() {
 
     private fun stopRinging() {
         handler.removeCallbacks(timeout)
+        handler.removeCallbacks(retry)
         hideAnchor()
         releaseMedia()
         active.value = false
@@ -218,6 +239,7 @@ class AlarmService : Service() {
 
     override fun onDestroy() {
         handler.removeCallbacks(timeout)
+        handler.removeCallbacks(retry)
         hideAnchor()
         releaseMedia()
         active.value = false
@@ -229,6 +251,7 @@ class AlarmService : Service() {
 class RingActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        RingLog.shown(this)
         setShowWhenLocked(true)
         setTurnScreenOn(true)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -236,11 +259,15 @@ class RingActivity : ComponentActivity() {
         val id = intent.getIntExtra(AlarmScheduler.EXTRA_ID, 0)
         val label = intent.getStringExtra(AlarmScheduler.EXTRA_LABEL) ?: "Alarm"
         val isTimer = id == AlarmScheduler.TIMER_ID
-        val snooze = if (isTimer) 0 else AlarmStore.load(this).firstOrNull { it.id == id }?.snoozeMin ?: 10
+        val used = intent.getIntExtra(AlarmScheduler.EXTRA_USED, 0)
+        val alarmNow = AlarmStore.load(this).firstOrNull { it.id == id }
+        val snoozeLen = alarmNow?.snoozeMin ?: 10
+        val snooze = if (!isTimer && snoozeLen > 0 && used < (alarmNow?.snoozeCount ?: 3)) snoozeLen else 0
         val use24 = Prefs.use24(this)
         fun send(action: String) = startService(
             Intent(this, AlarmService::class.java).setAction(action)
                 .putExtra(AlarmScheduler.EXTRA_ID, id).putExtra(AlarmScheduler.EXTRA_LABEL, label)
+                .putExtra(AlarmScheduler.EXTRA_USED, used)
         )
         setContent {
             MRTheme(dark = true) {

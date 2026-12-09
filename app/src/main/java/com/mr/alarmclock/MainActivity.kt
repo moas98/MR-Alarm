@@ -57,10 +57,12 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import android.widget.Toast
@@ -355,10 +357,22 @@ fun SettingsSheet(format: Int, use24: Boolean, resumes: Int, onFormat: (Int) -> 
             HealthRow("Full-screen alarm screen", "Off. The alarm will not open when the phone is locked", full, "Allow") { Health.openFullScreen(ctx) }
             HealthRow("Display over other apps", "Off. The alarm screen may not open when the phone is locked or off", overlay, "Allow") { Health.openOverlay(ctx) }
             HealthRow("Exact alarms", "Off. Alarms may ring late", exact, "Allow") { Health.openExact(ctx) }
-            if (Health.isXiaomi()) HealthRow(
-                "Xiaomi extra permissions", "Open and turn on: Show on lock screen, Display pop-up windows while running in the background, Autostart",
-                false, "Open",
-            ) { Health.openXiaomi(ctx) }
+            if (Health.isXiaomi()) {
+                val lock = remember(resumes) { Health.xiaomiLockScreen(ctx) }
+                val pop = remember(resumes) { Health.xiaomiBackgroundPopup(ctx) }
+                HealthRow(
+                    "Xiaomi: Show on lock screen",
+                    if (lock == null) "Open the Xiaomi permissions screen and turn it on" else "Off. Needed to show the alarm over the lock screen",
+                    lock == true, "Open",
+                ) { Health.openXiaomi(ctx) }
+                HealthRow(
+                    "Xiaomi: Pop-up windows in background",
+                    if (pop == null) "Open the Xiaomi permissions screen and turn on \"Display pop-up windows while running in the background\""
+                    else "Off. Needed to open the alarm screen from the background",
+                    pop == true, "Open",
+                ) { Health.openXiaomi(ctx) }
+                Text("Also set Autostart to On and the battery saver to No restrictions for this app.", fontSize = 13.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(vertical = 4.dp))
+            }
             HealthRow("Battery: Unrestricted", "Recommended: open Battery and choose Unrestricted", battery, "Open") { Health.openBattery(ctx) }
             Spacer(Modifier.height(8.dp))
             PillButton("Test alarm screen", cs.primary, Color.White, Modifier.fillMaxWidth()) {
@@ -366,6 +380,14 @@ fun SettingsSheet(format: Int, use24: Boolean, resumes: Int, onFormat: (Int) -> 
                 Toast.makeText(ctx, "Lock your phone now. The alarm rings in 10 seconds.", Toast.LENGTH_LONG).show()
             }
             Text("Rings in 10 seconds so you can lock the phone and check that the alarm screen appears.", fontSize = 13.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+
+            val report = remember(resumes) { RingLog.report(ctx) }
+            if (report != null) {
+                Spacer(Modifier.height(20.dp))
+                Text("Last alarm report", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text("Shows what your phone allowed the last time an alarm rang.", fontSize = 13.sp, color = cs.onSurfaceVariant)
+                Text(report, fontSize = 12.sp, fontFamily = FontFamily.Monospace, lineHeight = 17.sp, modifier = Modifier.padding(top = 8.dp))
+            }
 
             Spacer(Modifier.height(24.dp))
             Text("Time format", fontSize = 17.sp, fontWeight = FontWeight.Bold)
@@ -387,6 +409,14 @@ fun SettingsSheet(format: Int, use24: Boolean, resumes: Int, onFormat: (Int) -> 
             ) { txt ->
                 Text("Example: $txt", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = cs.primary, modifier = Modifier.padding(top = 14.dp))
             }
+
+            val version = remember {
+                runCatching {
+                    val pi = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
+                    "${pi.versionName} (${PackageInfoCompat.getLongVersionCode(pi)})"
+                }.getOrDefault("")
+            }
+            Text("MR Alarm and Clock $version", fontSize = 12.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 28.dp))
         }
     }
 }
