@@ -109,6 +109,7 @@ object AlarmScheduler {
     const val EXTRA_LABEL = "alarm_label"
     const val EXTRA_SNOOZE = "alarm_snooze"
     const val EXTRA_USED = "snooze_used"
+    const val EXTRA_SNOOZE_MIN = "alarm_snooze_min"
     const val TIMER_ID = -1
     const val TEST_ID = -2
     const val UPCOMING_MIN = 15

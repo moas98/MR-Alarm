@@ -3441,8 +3441,6 @@ androidx.compose.foundation.layout.SizeKt$requiredHeightIn-VpY3zN4$$inlined$debu
 androidx.compose.foundation.layout.SizeKt$requiredWidth-3ABfNKs$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt$requiredWidthIn-VpY3zN4$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt:
-    public static final androidx.compose.ui.Modifier fillMaxHeight(androidx.compose.ui.Modifier,float)
-    public static synthetic androidx.compose.ui.Modifier fillMaxHeight$default(androidx.compose.ui.Modifier,float,int,java.lang.Object)
     public static final androidx.compose.ui.Modifier requiredHeight-3ABfNKs(androidx.compose.ui.Modifier,float)
     public static final androidx.compose.ui.Modifier requiredHeightIn-VpY3zN4(androidx.compose.ui.Modifier,float,float)
     public static synthetic androidx.compose.ui.Modifier requiredHeightIn-VpY3zN4$default(androidx.compose.ui.Modifier,float,float,int,java.lang.Object)
@@ -30771,6 +30769,7 @@ com.mr.alarmclock.AlarmScheduler:
     public static final java.lang.String EXTRA_ID
     public static final java.lang.String EXTRA_LABEL
     public static final java.lang.String EXTRA_SNOOZE
+    public static final java.lang.String EXTRA_SNOOZE_MIN
     public static final java.lang.String EXTRA_USED
     private static final int FLAGS
     public static final int SKIP_BASE
@@ -40535,7 +40534,6 @@ androidx.compose.foundation.layout.SizeKt$width-3ABfNKs$$inlined$debugInspectorI
 androidx.compose.foundation.layout.SizeKt$widthIn-VpY3zN4$$inlined$debugInspectorInfo$1$$InternalSyntheticThrowCCEIfNotNull$21$1bf858577a841fc9a6cd9b543a145f5bd580dceec53472edcbc91e84ef2a9d21$0
 androidx.compose.foundation.layout.SizeKt$widthIn-VpY3zN4$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt:
-    public static final androidx.compose.foundation.layout.FillElement FillWholeMaxHeight
     public static final androidx.compose.foundation.layout.WrapContentElement WrapContentWidthCenter
     public static final androidx.compose.foundation.layout.WrapContentElement WrapContentWidthStart
     public static androidx.compose.ui.Modifier fillMaxSize$default(androidx.compose.ui.Modifier)
@@ -42958,7 +42956,6 @@ androidx.compose.material3.IconButtonColors:
     public static long getContentColor-0d7_KjU()
 androidx.compose.material3.IconButtonDefaults
 androidx.compose.material3.IconButtonKt$IconButton$2:
-    public final synthetic int $$default
     public final void invoke$2()
 androidx.compose.material3.IconKt$Icon$1:
     public final void invoke$2()
@@ -53201,6 +53198,8 @@ com.mr.alarmclock.AlarmServiceKt$SlideToDismiss$1$3$1:
     public final java.lang.Object invoke$7()
 com.mr.alarmclock.AlarmServiceKt$SlideToDismiss$1:
     public static void invoke$87()
+com.mr.alarmclock.AlarmServiceKt:
+    public static final void RingScreen$lambda$5(androidx.compose.runtime.MutableIntState,int)
 com.mr.alarmclock.AlarmStore:
     public static final com.mr.alarmclock.AlarmStore INSTANCE
     static void <clinit>()
@@ -53306,6 +53305,14 @@ com.mr.alarmclock.ComposableSingletons$AlarmScreenKt$lambda-1$1:
 com.mr.alarmclock.ComposableSingletons$AlarmScreenKt:
     public static final com.mr.alarmclock.ComposableSingletons$AlarmScreenKt INSTANCE
     public static kotlin.jvm.functions.Function3 getLambda-1$app_release()
+com.mr.alarmclock.ComposableSingletons$AlarmServiceKt$lambda-1$1:
+    public final void invoke$2()
+com.mr.alarmclock.ComposableSingletons$AlarmServiceKt$lambda-2$1:
+    public final void invoke$2()
+com.mr.alarmclock.ComposableSingletons$AlarmServiceKt:
+    public static final com.mr.alarmclock.ComposableSingletons$AlarmServiceKt INSTANCE
+    public static kotlin.jvm.functions.Function2 getLambda-1$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda-2$app_release()
 com.mr.alarmclock.ComposableSingletons$ClocksKt$lambda-1$1:
     public final void invoke$86()
 com.mr.alarmclock.ComposableSingletons$ClocksKt:

@@ -31,10 +31,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -98,7 +101,8 @@ class AlarmService : Service() {
         when (intent.action) {
             ACTION_DISMISS -> stopRinging()
             ACTION_SNOOZE -> {
-                val m = AlarmStore.load(this).firstOrNull { it.id == id }?.snoozeMin?.takeIf { it > 0 } ?: 10
+                val customMinutes = intent.getIntExtra(AlarmScheduler.EXTRA_SNOOZE_MIN, 0)
+                val m = if (customMinutes > 0) customMinutes else (AlarmStore.load(this).firstOrNull { it.id == id }?.snoozeMin?.takeIf { it > 0 } ?: 10)
                 AlarmScheduler.scheduleSnooze(this, id, label, m, used + 1)
                 stopRinging()
             }
@@ -264,17 +268,18 @@ class RingActivity : ComponentActivity() {
         val snoozeLen = alarmNow?.snoozeMin ?: 10
         val snooze = if (!isTimer && snoozeLen > 0 && used < (alarmNow?.snoozeCount ?: 3)) snoozeLen else 0
         val use24 = Prefs.use24(this)
-        fun send(action: String) = startService(
+        fun send(action: String, customMin: Int = 0) = startService(
             Intent(this, AlarmService::class.java).setAction(action)
                 .putExtra(AlarmScheduler.EXTRA_ID, id).putExtra(AlarmScheduler.EXTRA_LABEL, label)
                 .putExtra(AlarmScheduler.EXTRA_USED, used)
+                .apply { if (customMin > 0) putExtra(AlarmScheduler.EXTRA_SNOOZE_MIN, customMin) }
         )
         setContent {
             MRTheme(dark = true) {
                 LaunchedEffect(Unit) { AlarmService.active.collect { if (!it) finish() } }
                 RingScreen(
                     label = label, isTimer = isTimer, snoozeMin = snooze, use24 = use24,
-                    onSnooze = { send(AlarmService.ACTION_SNOOZE) },
+                    onSnooze = { min -> send(AlarmService.ACTION_SNOOZE, min) },
                     onDismiss = { send(AlarmService.ACTION_DISMISS) },
                 )
             }
@@ -285,9 +290,10 @@ class RingActivity : ComponentActivity() {
 @Composable
 fun RingScreen(
     label: String, isTimer: Boolean, snoozeMin: Int, use24: Boolean,
-    onSnooze: () -> Unit, onDismiss: () -> Unit,
+    onSnooze: (Int) -> Unit, onDismiss: () -> Unit,
 ) {
     val now by produceState(LocalTime.now()) { while (true) { value = LocalTime.now(); delay(1000) } }
+    var currentSnoozeMin by rememberSaveable { mutableIntStateOf(if (snoozeMin > 0) snoozeMin else 10) }
     val inf = rememberInfiniteTransition(label = "ring")
     // bell shakes "ring ring" then rests
     val shake by inf.animateFloat(
@@ -342,7 +348,12 @@ fun RingScreen(
         }
         Spacer(Modifier.weight(1f))
         if (snoozeMin > 0) {
-            SnoozeButton(snoozeMin, onSnooze)
+            SnoozeButton(
+                minutes = currentSnoozeMin,
+                onMinus = { if (currentSnoozeMin > 1) currentSnoozeMin-- },
+                onPlus = { if (currentSnoozeMin < 60) currentSnoozeMin++ },
+                onSnooze = { onSnooze(currentSnoozeMin) },
+            )
             Spacer(Modifier.height(14.dp))
         }
         SlideToDismiss(if (isTimer) "Slide to stop" else "Slide to dismiss", onDismiss)
@@ -395,16 +406,52 @@ fun SlideToDismiss(text: String, onDone: () -> Unit) {
     }
 }
 
-/** Two-line snooze button: "Snooze" with the number of minutes under it. */
+/** Two-line snooze button with (-) and (+) controls to adjust snooze duration live. */
 @Composable
-fun SnoozeButton(minutes: Int, onClick: () -> Unit) {
+fun SnoozeButton(
+    minutes: Int,
+    onMinus: () -> Unit,
+    onPlus: () -> Unit,
+    onSnooze: () -> Unit,
+) {
     val haptic = LocalHapticFeedback.current
-    Column(
-        Modifier.fillMaxWidth().height(84.dp).clip(RoundedCornerShape(42.dp)).background(Color.White.copy(alpha = 0.14f))
-            .clickable { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onClick() },
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    Row(
+        Modifier.fillMaxWidth().height(84.dp).clip(RoundedCornerShape(42.dp)).background(Color.White.copy(alpha = 0.14f)),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Snooze", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        Text(if (minutes == 1) "1 minute" else "$minutes minutes", color = Color.White.copy(alpha = 0.7f), fontSize = 14.sp)
+        IconButton(
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onMinus()
+            },
+            modifier = Modifier
+                .padding(start = 10.dp)
+                .size(60.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.15f)),
+        ) {
+            Icon(Icons.Rounded.Remove, contentDescription = "Decrease Snooze", tint = Color.White, modifier = Modifier.size(28.dp))
+        }
+        Column(
+            Modifier.weight(1f).fillMaxHeight()
+                .clickable { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onSnooze() },
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+        ) {
+            Text("Snooze", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(if (minutes == 1) "1 minute" else "$minutes minutes", color = Color.White.copy(alpha = 0.7f), fontSize = 14.sp)
+        }
+        IconButton(
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onPlus()
+            },
+            modifier = Modifier
+                .padding(end = 10.dp)
+                .size(60.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.15f)),
+        ) {
+            Icon(Icons.Rounded.Add, contentDescription = "Increase Snooze", tint = Color.White, modifier = Modifier.size(28.dp))
+        }
     }
 }
